@@ -1,93 +1,86 @@
-"use client";
-
-import type { ReactNode } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
 
-const EASE: [number, number, number, number] = [0.33, 1, 0.68, 1];
+const facts = [
+  { label: "Degree", value: "D-IV TRPL" },
+  { label: "GPA", value: "3.70 / 4.00" },
+];
 
-export default function About({ visual }: { visual?: ReactNode }) {
-  const reduceMotion = useReducedMotion();
+const principles = [
+  "Clean architecture",
+  "Data integrity",
+  "Operational reliability",
+];
 
-  const container: Variants = {
-    hidden: {},
-    show: {
-      transition: { staggerChildren: 0.08, delayChildren: 0.05 },
-    },
-  };
-
-  const item: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.45, ease: "easeOut" },
-    },
-  };
-
+export default function About() {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className="scroll-mt-16 border-t border-line/60 py-20 md:py-28"
-    >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 px-6 md:grid-cols-12 md:gap-16">
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: reduceMotion ? 0 : 24,
-            scale: reduceMotion ? 1 : 0.95,
-          }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="md:col-span-5"
-        >
-          {visual ? (
-            <div className="mx-auto aspect-[3/4] w-full max-w-sm md:max-w-none">
-              {visual}
-            </div>
-          ) : (
-            <div className="group relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-[2rem] bg-black/[0.03] shadow-[0_25px_70px_-35px_rgba(245,158,11,0.5),0_20px_60px_-40px_rgba(244,63,94,0.45)] ring-1 ring-inset ring-black/5 transition-shadow duration-700 hover:shadow-[0_30px_85px_-30px_rgba(245,158,11,0.7),0_25px_75px_-35px_rgba(244,63,94,0.6)] md:max-w-none dark:bg-white/[0.04] dark:shadow-[0_25px_80px_-30px_rgba(245,158,11,0.4),0_20px_70px_-35px_rgba(244,63,94,0.42)] dark:ring-white/10 dark:hover:shadow-[0_30px_95px_-25px_rgba(245,158,11,0.6),0_25px_85px_-30px_rgba(244,63,94,0.6)]">
+    <section id="about" className="scroll-mt-24 border-t border-line">
+      <div className="container-shell section-y">
+        <div className="grid grid-cols-1 gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-[3.5vw]">
+          <div>
+            <p className="meta-label">01 // About</p>
+
+            <div className="group mt-6 max-w-[18rem] overflow-hidden rounded-[8px] border border-line bg-obsidian-900">
               <Image
                 src="/foto.jpg"
                 alt="Brilian Fatih Wicaksono"
                 width={900}
                 height={1200}
-                sizes="(min-width: 768px) 40vw, 90vw"
-                className="h-full w-full object-cover grayscale transition-[transform,filter] duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
+                sizes="(min-width: 768px) 30vw, 80vw"
+                className="aspect-[3/4] w-full object-cover grayscale transition-transform duration-700 ease-[var(--ease-fluid)] group-hover:scale-[1.02]"
               />
             </div>
-          )}
-        </motion.div>
 
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          className="max-w-2xl md:col-span-7"
-        >
-          <motion.div variants={item}>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              About
-            </p>
-            <h2
-              id="about-heading"
-              className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-            >
+            <dl className="mt-6 grid max-w-[18rem] grid-cols-2 border-l border-t border-line">
+              {facts.map((fact) => (
+                <div
+                  key={fact.label}
+                  className="border-b border-r border-line p-3.5"
+                >
+                  <dt className="meta-label">{fact.label}</dt>
+                  <dd className="mt-1.5 text-sm text-alabaster-100">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="md:pt-1">
+            <h2 className="max-w-[22ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.2] tracking-[-0.02em] text-alabaster-100">
               Engineering software with intent.
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">
-              I am Brilian Fatih Wicaksono, a Software Engineering Technology
-              student at Universitas Gadjah Mada, originally from Demak, Central
-              Java. I specialize in software development and am actively seeking
-              opportunities to enhance my expertise and contribute to a
-              technology company.
-            </p>
-          </motion.div>
 
-        </motion.div>
+            <div className="mt-6 max-w-[58ch] space-y-4 text-base leading-[1.65] text-alabaster-300">
+              <p>
+                I am Brilian Fatih Wicaksono, a Software Engineering Technology
+                student at Universitas Gadjah Mada, originally from Demak,
+                Central Java.
+              </p>
+              <p>
+                I specialize in software development and am actively seeking
+                opportunities to enhance my expertise and contribute to a
+                technology company. My work centers on readable code,
+                dependable data flows, and interfaces that stay out of the
+                user&apos;s way.
+              </p>
+            </div>
+
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">
+              {principles.map((principle) => (
+                <li
+                  key={principle}
+                  className="meta-label flex items-center gap-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="size-1 rounded-full bg-mineral-500"
+                  />
+                  {principle}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

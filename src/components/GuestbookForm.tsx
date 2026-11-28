@@ -16,15 +16,15 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex items-center gap-2 rounded-xl bg-foreground px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center gap-2 rounded-[8px] bg-mineral-500 px-4 py-2.5 text-sm font-medium text-obsidian-950 transition-colors duration-[var(--dur-fast)] hover:bg-mineral-300 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
           <span
             aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+            className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
           />
-          Sending...
+          Sending
         </>
       ) : (
         "Sign the wall"
@@ -85,24 +85,38 @@ export default function GuestbookForm() {
 
   return (
     <div className="flex flex-col gap-6">
-      <form ref={formRef} action={handleSubmit} className="flex flex-col gap-3">
-        <input
-          name="name"
-          type="text"
-          required
-          maxLength={40}
-          autoComplete="off"
-          placeholder="Your Name"
-          className="w-full rounded-xl border border-black/10 bg-black/[0.03] p-3 text-sm text-foreground transition-colors placeholder:text-muted focus:border-violet-500 focus:outline-none dark:border-white/10 dark:bg-white/5"
-        />
-        <textarea
-          name="message"
-          required
-          maxLength={280}
-          rows={3}
-          placeholder="Your Message"
-          className="w-full resize-none rounded-xl border border-black/10 bg-black/[0.03] p-3 text-sm text-foreground transition-colors placeholder:text-muted focus:border-violet-500 focus:outline-none dark:border-white/10 dark:bg-white/5"
-        />
+      <form ref={formRef} action={handleSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="guestbook-name" className="meta-label">
+            Name
+          </label>
+          <input
+            id="guestbook-name"
+            name="name"
+            type="text"
+            required
+            maxLength={40}
+            autoComplete="off"
+            placeholder="Your name"
+            className="w-full rounded-[8px] border border-line bg-obsidian-950 p-3 text-sm text-alabaster-100 transition-colors duration-[var(--dur-fast)] placeholder:text-alabaster-500 focus:border-mineral-500 focus:outline-none"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="guestbook-message" className="meta-label">
+            Message
+          </label>
+          <textarea
+            id="guestbook-message"
+            name="message"
+            required
+            maxLength={280}
+            rows={3}
+            placeholder="Your message"
+            className="w-full resize-none rounded-[8px] border border-line bg-obsidian-950 p-3 text-sm text-alabaster-100 transition-colors duration-[var(--dur-fast)] placeholder:text-alabaster-500 focus:border-mineral-500 focus:outline-none"
+          />
+        </div>
+
         <div className="flex justify-end">
           <SubmitButton />
         </div>

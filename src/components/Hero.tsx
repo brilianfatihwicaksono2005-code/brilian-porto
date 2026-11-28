@@ -1,109 +1,105 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowRight, FileText } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, FileText } from "lucide-react";
+
+const specs = [
+  { label: "Base", value: "Demak, ID" },
+  { label: "Focus", value: "Full-stack" },
+  { label: "Stack", value: "TypeScript" },
+  { label: "Status", value: "Open to work" },
+];
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const item: Variants = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 24 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        type: "spring",
-        damping: 20,
-        stiffness: 100,
-      },
-    },
-  };
-
-  const title = "I build clean, reliable software that ships.";
-
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100dvh-4rem)] w-full items-center overflow-hidden px-6 py-24"
-    >
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="max-w-3xl"
-        >
-          <motion.p
-            variants={item}
-            className="mb-6 inline-block rounded-full border border-black/5 bg-white/40 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted backdrop-blur-md dark:border-white/10 dark:bg-black/30"
-          >
-            Brilian Fatih Wicaksono — Software Engineer
-          </motion.p>
+    <section id="top" className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="ambient-stage pointer-events-none absolute inset-0 -z-10"
+      />
 
-          <motion.h1
-            id="hero-heading"
-            className="flex flex-wrap text-balance text-5xl font-bold leading-[1.05] tracking-tight text-white mix-blend-difference sm:text-6xl lg:text-6xl xl:text-7xl"
-          >
-            {title.split(" ").map((word, i) => (
-              <span key={i} className="relative inline-block overflow-hidden pb-1 mr-[0.2em]">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  transition={{ 
-                    type: "spring", 
-                    damping: 20, 
-                    stiffness: 100,
-                    delay: i * 0.03
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </motion.h1>
-
+      <div className="container-shell flex min-h-[calc(100dvh_-_var(--spacing-header))] flex-col justify-center pb-[clamp(4.5rem,9vw,9rem)] pt-[calc(var(--spacing-header)_+_clamp(3rem,7vw,6rem))]">
+        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-12 md:gap-x-[3.5vw]">
           <motion.div
-            variants={item}
-            className="mt-8 max-w-xl rounded-2xl border border-black/5 bg-white/40 p-5 backdrop-blur-md dark:border-white/10 dark:bg-black/30"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="md:col-span-8"
           >
-            <p className="text-base leading-relaxed text-muted sm:text-lg">
-              Full-stack developer focused on system architecture, clean code, and
-              production-ready products. I turn complex problems into simple,
-              maintainable systems.
+            <p className="meta-label flex items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-mineral-500"
+              />
+              00 // Software Engineer
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="group inline-flex h-11 items-center gap-2 rounded-md bg-foreground px-5 text-sm font-medium text-canvas transition-opacity hover:opacity-90">
-                View Projects
-                <ArrowRight size={16} />
+            <h1 className="mt-6 max-w-[16ch] text-balance text-[clamp(2.5rem,6vw,5.25rem)] font-light leading-[1.08] tracking-[-0.03em] text-alabaster-100">
+              I build clean, reliable software that ships.
+            </h1>
+
+            <p className="mt-6 max-w-[58ch] text-base leading-[1.65] text-alabaster-300 sm:text-[1.0625rem]">
+              Full-stack developer focused on system architecture, clean code,
+              and production-ready products. I turn complex problems into
+              simple, maintainable systems.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <a
+                href="#work"
+                className="group inline-flex h-11 items-center gap-2 rounded-[8px] bg-mineral-500 px-5 text-sm font-medium text-obsidian-950 transition-colors duration-[var(--dur-fast)] hover:bg-mineral-300"
+              >
+                View selected work
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={16}
+                  strokeWidth={1.5}
+                  className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
               </a>
-              <a href="/resume.pdf" className="inline-flex h-11 items-center gap-2 rounded-md border border-line px-5 text-sm font-medium text-foreground hover:bg-elevated">
-                <FileText size={16} />
-                Resume
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-line px-5 text-sm font-medium text-alabaster-100 transition-colors duration-[var(--dur-fast)] hover:border-line-strong hover:bg-obsidian-900"
+              >
+                <FileText aria-hidden="true" size={16} strokeWidth={1.5} />
+                Download resume
               </a>
             </div>
           </motion.div>
-        </motion.div>
-        
-        <motion.div variants={item} className="relative w-full rounded-xl border border-zinc-800 bg-[#111] p-6 shadow-2xl">
-           <span className="font-mono text-[11px] text-zinc-500">engineer.ts</span>
-           <pre className="mt-4 text-[13px] leading-6 text-zinc-300">
-             <code>{"// Software engineered with precision"}</code>
-           </pre>
-        </motion.div>
+
+          <motion.aside
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.12 }}
+            className="md:col-span-4 md:self-end"
+            aria-label="Profile summary"
+          >
+            <dl className="grid grid-cols-2 border-l border-t border-line">
+              {specs.map((spec) => (
+                <div
+                  key={spec.label}
+                  className="border-b border-r border-line p-4"
+                >
+                  <dt className="meta-label">{spec.label}</dt>
+                  <dd className="mt-2 text-sm text-alabaster-100">
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="meta-label mt-4 leading-relaxed">
+              Software Engineering Technology
+              <br />
+              Universitas Gadjah Mada
+            </p>
+          </motion.aside>
+        </div>
       </div>
     </section>
   );

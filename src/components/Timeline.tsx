@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/cn";
 
 type TimelineItem = {
   period: string;
@@ -32,108 +32,105 @@ const timeline: TimelineItem[] = [
     subtitle:
       "Wind Turbine Blade Defect Detection Project (CVAT) • 3-Month Contract",
     highlights: [
-      "Executed high-precision polygonal segmentation in CVAT across 14 wind turbine blade defect classes (Contamination, Paint/Laminate Damage, Structural Cracks, Bond Open, Rain Collar, and Lightning Receptor Damage) at a target throughput of 25 frames per hour.",
-      "Performed multi-angle visual verification across Suction Side (SS), Pressure Side (PS), Leading Edge (LE), and Trailing Edge (TE) views to maintain cross-frame labeling consistency.",
-      "Utilized AI-assisted tools (Segment Anything Model / SAM anchors and OpenCV) to refine coarse pre-annotations and filter edge cases involving shadows, backlighting, and repair coatings.",
+      "Executed high-precision polygonal segmentation in CVAT across 14 wind turbine blade defect classes at a target throughput of 25 frames per hour.",
+      "Performed multi-angle visual verification across Suction Side, Pressure Side, Leading Edge, and Trailing Edge views to maintain cross-frame labeling consistency.",
+      "Used AI-assisted tools (Segment Anything Model / SAM anchors and OpenCV) to refine coarse pre-annotations and filter edge cases involving shadows, backlighting, and repair coatings.",
       "Collaborated with project maintainers on quality validation and documented ambiguous defect cases for model training readiness.",
     ],
   },
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function Timeline() {
   const reduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start center", "end center"],
-  });
-
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   return (
-    <section
-      id="timeline"
-      aria-labelledby="timeline-heading"
-      className="scroll-mt-16 border-t border-line/60 py-20 md:py-28"
-    >
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mb-16 text-center md:mb-24"
-        >
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-amber-500 dark:text-amber-400">
-            Timeline
-          </p>
-          <h2
-            id="timeline-heading"
-            className="text-balance text-3xl font-semibold tracking-tight text-foreground md:text-5xl"
-          >
-            How I got here
-          </h2>
-        </motion.div>
+    <section id="experience" className="scroll-mt-24 border-t border-line">
+      <div className="container-shell section-y">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-x-[3.5vw]">
+          <div className="md:col-span-4">
+            <p className="meta-label">02 // Experience</p>
+            <h2 className="mt-4 max-w-[18ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.2] tracking-[-0.02em] text-alabaster-100">
+              How I got here.
+            </h2>
+            <p className="mt-4 max-w-[36ch] text-sm leading-[1.65] text-alabaster-300">
+              Education, organizations, and contract work that shaped how I
+              approach systems and teams.
+            </p>
+          </div>
 
-        <div ref={containerRef} className="relative mx-auto max-w-3xl">
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 border-l border-dashed border-line"
-          />
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleY: reduceMotion ? 1 : scaleY }}
-            className="absolute inset-y-0 left-1/2 w-px origin-top -translate-x-1/2 bg-foreground"
-          />
+          <div className="md:col-span-8">
+            <div className="hidden grid-cols-[6rem_minmax(0,1.4fr)_minmax(0,1fr)_8rem] gap-4 border-b border-line pb-3 md:grid">
+              <span className="meta-label">Period</span>
+              <span className="meta-label">Role / Study</span>
+              <span className="meta-label">Detail</span>
+              <span className="meta-label text-right">Status</span>
+            </div>
 
-          <div className="flex flex-col gap-y-14 md:gap-y-16">
-            {timeline.map((item) => {
+            {timeline.map((item, index) => {
               const active = item.period.includes("Present");
 
               return (
-                <motion.div
+                <motion.article
                   key={item.title}
-                  initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+                  initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="grid grid-cols-[1fr_auto_1fr] items-start"
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.5,
+                    ease: EASE,
+                    delay: reduceMotion ? 0 : index * 0.04,
+                  }}
+                  className="grid gap-2 border-b border-line py-6 md:grid-cols-[6rem_minmax(0,1.4fr)_minmax(0,1fr)_8rem] md:gap-4 md:py-7"
                 >
-                  <div
-                    className={`text-right pr-6 text-sm tabular-nums md:pr-10 md:text-base ${
-                      active ? "font-medium text-foreground" : "text-muted"
-                    }`}
-                  >
-                    {item.period}
-                  </div>
+                  <p className="meta-label">{item.period}</p>
 
-                  <div className="relative z-10 mt-1 flex justify-center md:mt-1.5">
-                    <span className="flex h-3 w-3 items-center justify-center rounded-full border border-muted/60 bg-canvas">
-                      <span className="h-1 w-1 rounded-full bg-foreground" />
-                    </span>
-                  </div>
-
-                  <div className="pl-6 md:pl-10">
-                    <h3 className="text-base font-medium text-foreground md:text-xl">
+                  <div>
+                    <h3 className="text-base font-normal leading-snug text-alabaster-100 md:text-lg">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-xs text-muted md:text-sm">
+                    <p className="mt-1 text-sm leading-relaxed text-alabaster-300">
                       {item.subtitle}
                     </p>
+                  </div>
+
+                  <div className="text-xs leading-relaxed text-alabaster-300 md:text-[0.8125rem]">
                     {item.highlights ? (
-                      <ul className="mt-2.5 max-w-md list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-muted marker:text-muted/50 md:text-sm">
+                      <ul className="space-y-1.5">
                         {item.highlights.map((highlight) => (
-                          <li key={highlight}>{highlight}</li>
+                          <li key={highlight} className="flex gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.45em] size-1 shrink-0 rounded-full bg-mineral-500/70"
+                            />
+                            <span>{highlight}</span>
+                          </li>
                         ))}
                       </ul>
-                    ) : null}
+                    ) : (
+                      <span className="meta-label">—</span>
+                    )}
                   </div>
-                </motion.div>
+
+                  <div className="md:text-right">
+                    <span
+                      className={cn(
+                        "meta-label inline-flex items-center gap-1.5",
+                        active && "text-mineral-500",
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-1.5 rounded-full",
+                          active ? "bg-mineral-500" : "bg-alabaster-500/40",
+                        )}
+                      />
+                      {active ? "Current" : "Past"}
+                    </span>
+                  </div>
+                </motion.article>
               );
             })}
           </div>

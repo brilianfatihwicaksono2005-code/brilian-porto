@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import type { GuestbookEntry } from "@/lib/guestbook";
 
 function formatRelativeTime(input: string): string {
@@ -32,7 +32,7 @@ export default function GuestbookList({
   entries: GuestbookEntry[];
 }) {
   return (
-    <ul className="custom-scrollbar flex max-h-[420px] flex-col gap-3 overflow-y-auto pr-2">
+    <ul className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1">
       <AnimatePresence initial={false}>
         {entries.length === 0 ? (
           <motion.li
@@ -40,7 +40,7 @@ export default function GuestbookList({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="rounded-xl border border-black/10 bg-black/[0.02] p-4 text-center text-xs text-muted dark:border-white/10 dark:bg-white/[0.03]"
+            className="rounded-[8px] border border-line bg-obsidian-950/60 p-4 text-center text-xs text-alabaster-500"
           >
             No messages yet. Be the first to sign the wall.
           </motion.li>
@@ -49,25 +49,25 @@ export default function GuestbookList({
             <motion.li
               key={entry.id}
               layout
-              initial={{ opacity: 0, y: -20, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -20, height: 0 }}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ type: "spring", damping: 26, stiffness: 220 }}
-              className={`overflow-hidden rounded-xl border border-black/10 bg-black/[0.02] p-3.5 backdrop-blur-sm transition-opacity dark:border-white/10 dark:bg-white/[0.04] ${
+              className={`rounded-[8px] border border-line bg-obsidian-950/60 p-3.5 transition-opacity duration-[var(--dur-fast)] ${
                 entry.pending ? "opacity-60" : "opacity-100"
               }`}
             >
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <span className="truncate text-sm font-medium text-foreground">
+                <span className="truncate text-sm text-alabaster-100">
                   {entry.name}
                 </span>
-                <span className="shrink-0 font-mono text-[10px] text-muted">
+                <span className="meta-label shrink-0 text-[10px]">
                   {entry.pending
                     ? "Sending…"
                     : formatRelativeTime(entry.created_at)}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-foreground/80">
+              <p className="text-sm leading-relaxed text-alabaster-300">
                 {entry.message}
               </p>
             </motion.li>

@@ -1,120 +1,126 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --color-canvas: #0a0a0a;
-  --color-surface: #171717;
-  --color-elevated: #202020;
-  --color-foreground: #f5f5f5;
-  --color-muted: #a3a3a3;
-  --color-muted-foreground: #a3a3a3;
-  --color-line: #262626;
-
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+  /* Fonts (dihubungkan dari next/font/google di layout.tsx) */
+  --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular",
     monospace;
+
+  /* Surface — Deep Obsidian */
+  --color-obsidian-950: #08090b;
+  --color-obsidian-900: #0f1115;
+  --color-obsidian-800: #171a21;
+
+  /* Foreground — Cool Alabaster */
+  --color-alabaster-100: #e8ecf1;
+  --color-alabaster-300: #a5aebc;
+  --color-alabaster-500: #667080;
+
+  /* Accent — Muted Mineral Teal */
+  --color-mineral-500: #5eb8a6;
+  --color-mineral-300: #8fd4c6;
+  --color-mineral-tint: rgb(94 184 166 / 0.1);
+
+  /* Hairlines */
+  --color-line: rgb(232 236 241 / 0.09);
+  --color-line-strong: rgb(232 236 241 / 0.2);
+
+  /* Layout Tokens */
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --spacing-header: 4.5rem;
+
+  /* Motion Timing & Easing */
+  --dur-fast: 200ms;
+  --dur-base: 420ms;
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@layer base {
+:root {
+  --tint: var(--color-mineral-500);
+  scroll-padding-top: var(--spacing-header);
+  scrollbar-color: rgb(232 236 241 / 0.2) transparent;
+}
+
+html {
+  background-color: var(--color-obsidian-950);
+}
+
+body {
+  background-color: var(--color-obsidian-950);
+  color: var(--color-alabaster-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: color-mix(
+    in oklab,
+    var(--color-mineral-500) 32%,
+    transparent
+  );
+  color: var(--color-alabaster-100);
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 1px solid var(--color-mineral-500);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Shell: max 1400px / 88vw dengan gutter dinamis */
+  .container-shell {
+    width: 100%;
+    max-width: min(88vw, 1400px);
+    margin-inline: auto;
+  }
+
+  /* Vertical rhythm section */
+  .section-y {
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  /* Latar ambient halus sebagai pengganti WebGL */
+  .ambient-stage {
+    background-image:
+      radial-gradient(
+        60% 45% at 50% 0%,
+        color-mix(in oklab, var(--tint) 11%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 35% at 85% 20%,
+        color-mix(in oklab, var(--tint) 5%, transparent),
+        transparent 75%
+      );
+  }
+
+  /* Utilitas Label Teknis Editorial */
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-alabaster-500);
+  }
+}
+
+/* Aksesibilitas: matikan gerak non-esensial */
+@media (prefers-reduced-motion: reduce) {
   html {
-    color-scheme: dark;
-    scroll-behavior: smooth;
+    scroll-behavior: auto !important;
   }
 
-  html.light {
-    color-scheme: light;
-    --color-canvas: #fafafa;
-    --color-surface: #f0f0f0;
-    --color-elevated: #e8e8e8;
-    --color-foreground: #0a0a0a;
-    --color-muted: #525252;
-    --color-muted-foreground: #525252;
-    --color-line: #e5e5e5;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  html.lenis.lenis-smooth {
-    scroll-behavior: auto;
-  }
-
-  body {
-    min-height: 100dvh;
-    @apply bg-canvas text-foreground antialiased;
-  }
-
-  ::selection {
-    background: var(--color-foreground);
-    color: var(--color-canvas);
-  }
-
-  .custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-muted) 35%, transparent)
-      transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    background-color: color-mix(in srgb, var(--color-muted) 35%, transparent);
-  }
-}
-
-/* Chapter background palettes (dark is the base, .light overrides) */
-[data-chapter="intro"] {
-  --chapter-bg: #0a0a0a;
-  --chapter-glow: rgba(139, 92, 246, 0.28);
-}
-[data-chapter="about"] {
-  --chapter-bg: #0b0b0d;
-  --chapter-glow: rgba(148, 163, 184, 0.16);
-}
-[data-chapter="experience"] {
-  --chapter-bg: #07110f;
-  --chapter-glow: rgba(16, 185, 129, 0.18);
-}
-[data-chapter="stack"] {
-  --chapter-bg: #0a0c16;
-  --chapter-glow: rgba(59, 130, 246, 0.2);
-}
-[data-chapter="works"] {
-  --chapter-bg: #140b08;
-  --chapter-glow: rgba(251, 146, 60, 0.2);
-}
-[data-chapter="contact"] {
-  --chapter-bg: #0c0a16;
-  --chapter-glow: rgba(168, 85, 247, 0.22);
-}
-
-html.light [data-chapter="intro"] {
-  --chapter-bg: #f4f4f7;
-  --chapter-glow: rgba(139, 92, 246, 0.18);
-}
-html.light [data-chapter="about"] {
-  --chapter-bg: #fafafa;
-  --chapter-glow: rgba(100, 116, 139, 0.12);
-}
-html.light [data-chapter="experience"] {
-  --chapter-bg: #f0fdf9;
-  --chapter-glow: rgba(16, 185, 129, 0.12);
-}
-html.light [data-chapter="stack"] {
-  --chapter-bg: #f3f6ff;
-  --chapter-glow: rgba(59, 130, 246, 0.14);
-}
-html.light [data-chapter="works"] {
-  --chapter-bg: #fff7f0;
-  --chapter-glow: rgba(251, 146, 60, 0.14);
-}
-html.light [data-chapter="contact"] {
-  --chapter-bg: #f7f5ff;
-  --chapter-glow: rgba(168, 85, 247, 0.14);
 }

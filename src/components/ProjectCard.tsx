@@ -1,235 +1,182 @@
-"use client";
+import {
+  ArrowUpRight,
+  Check,
+  ExternalLink,
+  Github,
+  type LucideIcon,
+} from "lucide-react";
+import { cn } from "@/lib/cn";
+import type { Project } from "@/lib/projects";
 
-import type { MouseEvent } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import { Check, ExternalLink, Github } from "lucide-react";
-
-export type Project = {
-  title: string;
-  role: string;
-  description: string;
-  stack: string[];
-  features: string[];
-  figma?: string;
-  demo?: string;
-  repo?: string;
-};
-
-export const projects: Project[] = [
-  {
-    title: "Enterprise Java Swing Online Shop",
-    role: "Software Engineer",
-    description:
-      "Architected an enterprise-level Point-of-Sale (POS) system ensuring zero data loss during operations by implementing strict ACID principles and DAO patterns.",
-    stack: ["Java", "MySQL", "JDBC", "HikariCP"],
-    features: [
-      "ACID transactions for checkout integrity",
-      "DAO pattern for persistence isolation",
-      "Singleton pattern for shared resources",
-      "Audit trail logging for admin activity",
-    ],
-  },
-  {
-    title: "Smartfarm Broiler IoT & Web Dashboard",
-    role: "UI/UX Designer & Frontend Developer",
-    description:
-      "Developed a low-latency, real-time monitoring platform for multi-coop temperature and ammonia data visualization to optimize farming operations.",
-    stack: ["Next.js", "REST API", "IoT"],
-    features: [
-      "Multi-kandang switcher",
-      "Real-time temperature monitoring",
-      "Real-time ammonia monitoring",
-    ],
-    demo: "https://smartbroiler.duckdns.org",
-    figma:
-      "https://www.figma.com/design/OkBDomOaNYC26j3JVTUFjG/smartfarm-broiler?node-id=0-1&p=f&t=2tVi4CzGsRnrDcB5-0",
-  },
-  {
-    title: "Borneo Alat Berat Mobile App",
-    role: "Frontend Developer Mobile",
-    description:
-      "Built a cross-platform heavy equipment management application focusing on scalable architecture and efficient state management.",
-    stack: ["Flutter", "Dart"],
-    features: [
-      "Responsive UI",
-      "State management",
-      "Scalable architecture",
-    ],
-  },
-  {
-    title: "Sistem Penjadwalan Pendadaran DTEDI",
-    role: "UI/UX Designer",
-    description:
-      "Designed an interactive academic scheduling prototype with a strong emphasis on user flow mapping, usability, and intuitive navigation.",
-    stack: ["Figma", "UI/UX"],
-    features: [
-      "User flow mapping",
-      "Intuitive navigation",
-      "Usability focused",
-    ],
-    figma:
-      "https://www.figma.com/design/fPvprATrKl8NbCSGvSxeUY/SISTEM-PENJADWALAN-PENDADARAN-UGM?node-id=0-1&p=f&t=2tVi4CzGsRnrDcB5-0",
-  },
-  {
-    title: "Aplikasi Android Online Shop",
-    role: "Android Developer",
-    description:
-      "Developed a native Android e-commerce application featuring seamless product catalog browsing and structured lifecycle management.",
-    stack: ["Java", "Android"],
-    features: [
-      "Product catalog",
-      "Basic transaction flow",
-      "Lifecycle management",
-    ],
-  },
-  {
-    title: "B’OLSHOP – Platform E-commerce",
-    role: "Frontend Developer",
-    description:
-      "Built a full-featured fashion e-commerce platform with product catalog, authentication, shopping cart, checkout, and a role-based admin dashboard.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zustand"],
-    features: [
-      "Product catalog with search and category filters",
-      "Authentication with customer & admin roles",
-      "Shopping cart and checkout flow",
-      "Admin CRUD and inventory dashboard",
-    ],
-    demo: "https://bolshop.vercel.app/",
-    repo: "https://github.com/brilianfatihwicaksono2005-code/BOLSHOP",
-  },
-];
+function ProjectLink({
+  href,
+  label,
+  icon: Icon,
+}: {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group/link inline-flex items-center gap-1.5 text-xs text-alabaster-300 transition-colors duration-[var(--dur-fast)] hover:text-mineral-300"
+    >
+      <Icon aria-hidden="true" size={14} strokeWidth={1.5} />
+      <span className="relative">
+        {label}
+        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-mineral-500 transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover/link:scale-x-100" />
+      </span>
+    </a>
+  );
+}
 
 export function ProjectCard({
   project,
   index,
-  variants,
+  featured = false,
 }: {
   project: Project;
   index: number;
-  variants?: Variants;
+  featured?: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
-
-  function handleSpotlight(event: MouseEvent<HTMLElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty(
-      "--spotlight-x",
-      `${event.clientX - rect.left}px`,
-    );
-    event.currentTarget.style.setProperty(
-      "--spotlight-y",
-      `${event.clientY - rect.top}px`,
-    );
-  }
-
-  const isOffset = index % 2 === 1;
+  const number = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.article
-      custom={isOffset}
-      variants={variants}
-      whileHover={
-        reduceMotion
-          ? undefined
-          : {
-            y: -6,
-            scale: 1.01,
-            transition: { type: "spring", damping: 20, stiffness: 200 },
-          }
-      }
-      onMouseMove={handleSpotlight}
-      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 transition-[border-color,background-color,box-shadow] duration-300 hover:border-muted/40 hover:bg-elevated/40 hover:shadow-[0_0_45px_-12px_rgba(0,0,0,0.35)] md:p-8 dark:hover:shadow-[0_0_45px_-12px_rgba(255,255,255,0.18)]"
+    <article
+      className={cn(
+        "group relative flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-obsidian-900/50 transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] hover:border-line-strong hover:bg-obsidian-900/80",
+        featured && "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]",
+      )}
     >
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <h3 className="text-xl font-semibold tracking-tight text-foreground">
+      <div
+        className={cn(
+          "relative overflow-hidden bg-obsidian-950",
+          featured
+            ? "border-b border-line lg:border-b-0 lg:border-r"
+            : "border-b border-line",
+        )}
+      >
+        <div
+          aria-hidden="true"
+          className="ambient-stage absolute inset-0 opacity-50"
+        />
+
+        <div className="relative aspect-[16/10] p-4 sm:p-5">
+          <div className="flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-obsidian-950/85">
+            <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-alabaster-500/40"
+              />
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-alabaster-500/25"
+              />
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-alabaster-500/15"
+              />
+              <span className="ml-2 truncate font-mono text-[10px] tracking-[0.08em] text-alabaster-500">
+                {project.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                .app
+              </span>
+            </div>
+
+            <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="meta-label">{project.category}</span>
+                <span className="meta-label">{project.year}</span>
+              </div>
+
+              <p className="font-sans text-[clamp(2.5rem,6vw,4.5rem)] font-light leading-none tracking-[-0.05em] text-alabaster-100/90">
+                {number}
+              </p>
+
+              <ul className="flex flex-wrap gap-1.5">
+                {project.stack.slice(0, 3).map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-[4px] border border-line px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] text-alabaster-500"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={cn("flex flex-1 flex-col p-5 sm:p-6", featured && "lg:p-8")}>
+        <div className="flex items-center justify-between gap-3">
+          <span className="meta-label">
+            {number} / {project.category}
+          </span>
+          <span className="meta-label">{project.year}</span>
+        </div>
+
+        <h3 className="mt-4 text-xl font-normal leading-snug tracking-[-0.01em] text-alabaster-100 transition-colors duration-[var(--dur-fast)] group-hover:text-mineral-300 sm:text-2xl">
           {project.title}
         </h3>
-        <span className="font-mono text-xs text-muted">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+
+        <p className="meta-label mt-2 text-mineral-500">{project.role}</p>
+
+        <p className="mt-4 max-w-[58ch] text-sm leading-[1.65] text-alabaster-300">
+          {project.description}
+        </p>
+
+        {featured ? (
+          <ul className="mt-5 space-y-2">
+            {project.features.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-2 text-sm leading-relaxed text-alabaster-300"
+              >
+                <Check
+                  aria-hidden="true"
+                  size={14}
+                  strokeWidth={1.5}
+                  className="mt-0.5 shrink-0 text-mineral-500"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-[4px] border border-line px-2 py-1 font-mono text-[10px] tracking-[0.06em] text-alabaster-500"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+          {project.demo ? (
+            <ProjectLink href={project.demo} label="Live demo" icon={ExternalLink} />
+          ) : null}
+          {project.repo ? (
+            <ProjectLink href={project.repo} label="Source" icon={Github} />
+          ) : null}
+          {project.figma ? (
+            <ProjectLink href={project.figma} label="Figma" icon={ExternalLink} />
+          ) : null}
+
+          <span
+            aria-hidden="true"
+            className="ml-auto inline-flex size-8 items-center justify-center rounded-[6px] border border-line text-alabaster-300 transition-[transform,border-color,color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-mineral-500/40 group-hover:text-mineral-300"
+          >
+            <ArrowUpRight size={15} strokeWidth={1.5} />
+          </span>
+        </div>
       </div>
-
-      <p className="mb-6 text-sm leading-relaxed text-muted">
-        <span className="font-semibold text-foreground">
-          Role: {project.role}
-        </span>
-        <br />
-        {project.description}
-      </p>
-
-      <ul className="mb-8 space-y-2.5">
-        {project.features.map((feature) => (
-          <li
-            key={feature}
-            className="flex items-start gap-2.5 text-sm text-muted"
-          >
-            <Check
-              aria-hidden="true"
-              size={15}
-              className="mt-0.5 shrink-0 text-foreground/70"
-            />
-            {feature}
-          </li>
-        ))}
-      </ul>
-
-      <ul className="mt-auto flex flex-wrap gap-2">
-        {project.stack.map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-line bg-canvas/60 px-2.5 py-1 font-mono text-[11px] text-muted"
-          >
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-        {project.demo ? (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
-          >
-            <ExternalLink aria-hidden="true" size={14} />
-            Live Demo
-          </a>
-        ) : null}
-
-        {project.repo ? (
-          <a
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
-          >
-            <Github aria-hidden="true" size={14} />
-            Source Code
-          </a>
-        ) : null}
-
-        {project.figma ? (
-          <a
-            href={project.figma}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
-          >
-            <ExternalLink aria-hidden="true" size={14} />
-            View Figma
-          </a>
-        ) : null}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(440px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(245, 245, 245, 0.07), transparent 45%)",
-        }}
-      />
-    </motion.article>
+    </article>
   );
 }

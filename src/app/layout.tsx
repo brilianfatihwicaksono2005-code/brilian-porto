@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Mona_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ChapterProvider from "@/components/ChapterProvider";
-import DynamicBackground from "@/components/DynamicBackground";
-import ChapterIndicator from "@/components/ChapterIndicator";
-import AudioPlayer from "@/components/AudioPlayer";
-import GlobalMouseGlow from "@/components/GlobalMouseGlow";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
-import SmoothScroll from "@/components/SmoothScroll";
+import Header from "@/components/layout/Header";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const monaSans = Mona_Sans({
+  variable: "--font-mona-sans",
   subsets: ["latin"],
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
 const siteUrl = "https://brilian-porto.vercel.app";
@@ -72,26 +71,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${monaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col text-foreground">
+      <body className="min-h-full bg-obsidian-950 font-sans text-alabaster-100">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <ThemeProvider>
-          <ChapterProvider>
-            <DynamicBackground />
-            <GlobalMouseGlow />
-            <SmoothScroll>
-              {children}
-              <ChapterIndicator />
-            </SmoothScroll>
-            <ScrollProgressBar />
-            <AudioPlayer />
-          </ChapterProvider>
-        </ThemeProvider>
+        <SmoothScrollProvider>
+          <ScrollProgress />
+          <Header />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );
