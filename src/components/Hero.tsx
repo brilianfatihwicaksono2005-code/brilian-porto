@@ -16,7 +16,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="relative overflow-x-clip">
       <div
         aria-hidden="true"
         className="ambient-stage pointer-events-none absolute inset-0 -z-10"

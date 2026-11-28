@@ -1,4 +1,5 @@
 import Image from "next/image";
+import RevealWords from "./RevealWords";
 
 const facts = [
   { label: "Degree", value: "D-IV TRPL" },
@@ -51,18 +52,8 @@ export default function About() {
             </h2>
 
             <div className="mt-6 max-w-[58ch] space-y-4 text-base leading-[1.65] text-alabaster-300">
-              <p>
-                I am Brilian Fatih Wicaksono, a Software Engineering Technology
-                student at Universitas Gadjah Mada, originally from Demak,
-                Central Java.
-              </p>
-              <p>
-                I specialize in software development and am actively seeking
-                opportunities to enhance my expertise and contribute to a
-                technology company. My work centers on readable code,
-                dependable data flows, and interfaces that stay out of the
-                user&apos;s way.
-              </p>
+              <RevealWords text="I am Brilian Fatih Wicaksono, a Software Engineering Technology student at Universitas Gadjah Mada, originally from Demak, Central Java." />
+              <RevealWords text="I specialize in software development and am actively seeking opportunities to enhance my expertise and contribute to a technology company. My work centers on readable code, dependable data flows, and interfaces that stay out of the user's way." />
             </div>
 
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">

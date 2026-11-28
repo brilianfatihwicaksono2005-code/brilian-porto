@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { GuestbookEntry } from "@/lib/guestbook";
 
 function formatRelativeTime(input: string): string {
@@ -28,31 +28,41 @@ function formatRelativeTime(input: string): string {
 
 export default function GuestbookList({
   entries,
+  offline = false,
 }: {
   entries: GuestbookEntry[];
+  offline?: boolean;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <ul className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1">
       <AnimatePresence initial={false}>
         {entries.length === 0 ? (
           <motion.li
             key="empty"
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0 }}
             className="rounded-[8px] border border-line bg-obsidian-950/60 p-4 text-center text-xs text-alabaster-500"
           >
-            No messages yet. Be the first to sign the wall.
+            {offline
+              ? "Guestbook entries are unavailable while offline."
+              : "No messages yet. Be the first to sign the wall."}
           </motion.li>
         ) : (
           entries.map((entry) => (
             <motion.li
               key={entry.id}
-              layout
-              initial={{ opacity: 0, y: -8 }}
+              layout={!reduceMotion}
+              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ type: "spring", damping: 26, stiffness: 220 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { type: "spring", damping: 26, stiffness: 220 }
+              }
               className={`rounded-[8px] border border-line bg-obsidian-950/60 p-3.5 transition-opacity duration-[var(--dur-fast)] ${
                 entry.pending ? "opacity-60" : "opacity-100"
               }`}

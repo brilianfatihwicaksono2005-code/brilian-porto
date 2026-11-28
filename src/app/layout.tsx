@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Mona_Sans } from "next/font/google";
-import "lenis/dist/lenis.css";
 import Header from "@/components/layout/Header";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";

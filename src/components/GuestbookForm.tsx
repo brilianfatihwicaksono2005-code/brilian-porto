@@ -2,6 +2,7 @@
 
 import { useEffect, useOptimistic, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { AlertCircle, WifiOff } from "lucide-react";
 import {
   addGuestbookEntry,
   getGuestbookEntries,
@@ -9,13 +10,18 @@ import {
 import type { GuestbookEntry } from "@/lib/guestbook";
 import GuestbookList from "./GuestbookList";
 
-function SubmitButton() {
+type StatusNotice = {
+  type: "offline" | "error";
+  text: string;
+} | null;
+
+function SubmitButton({ disabled }: { disabled?: boolean }) {
   const { pending } = useFormStatus();
 
   return (
     <button
       type="submit"
-      disabled={pending}
+      disabled={pending || disabled}
       className="inline-flex items-center gap-2 rounded-[8px] bg-mineral-500 px-4 py-2.5 text-sm font-medium text-obsidian-950 transition-colors duration-[var(--dur-fast)] hover:bg-mineral-300 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
@@ -36,6 +42,7 @@ function SubmitButton() {
 export default function GuestbookForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [entries, setEntries] = useState<GuestbookEntry[]>([]);
+  const [notice, setNotice] = useState<StatusNotice>(null);
 
   const [optimisticEntries, addOptimisticEntry] = useOptimistic(
     entries,
@@ -45,13 +52,20 @@ export default function GuestbookForm() {
   useEffect(() => {
     let active = true;
 
-    getGuestbookEntries()
-      .then((data) => {
-        if (active) setEntries(data);
-      })
-      .catch((error) => {
-        console.error("Failed to load guestbook entries:", error);
-      });
+    getGuestbookEntries().then((result) => {
+      if (!active) return;
+
+      if (result.ok) {
+        setEntries(result.entries);
+        setNotice(null);
+      } else {
+        setEntries(result.entries);
+        setNotice({
+          type: result.offline ? "offline" : "error",
+          text: result.error,
+        });
+      }
+    });
 
     return () => {
       active = false;
@@ -62,7 +76,12 @@ export default function GuestbookForm() {
     const name = String(formData.get("name") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
 
-    if (!name || !message) return;
+    if (!name || !message) {
+      setNotice({ type: "error", text: "Name and message are required." });
+      return;
+    }
+
+    setNotice(null);
 
     const optimisticEntry: GuestbookEntry = {
       id: `optimistic-${Date.now()}`,
@@ -74,17 +93,46 @@ export default function GuestbookForm() {
 
     addOptimisticEntry(optimisticEntry);
 
-    try {
-      const created = await addGuestbookEntry(formData);
-      setEntries((previous) => [created, ...previous]);
+    const result = await addGuestbookEntry(formData);
+
+    if (result.ok) {
+      setEntries((previous) => [result.entry, ...previous]);
       formRef.current?.reset();
-    } catch (error) {
-      console.error("Failed to add guestbook entry:", error);
+      return;
     }
+
+    setNotice({
+      type: result.offline ? "offline" : "error",
+      text: result.error,
+    });
   }
 
   return (
     <div className="flex flex-col gap-6">
+      {notice ? (
+        <div
+          role={notice.type === "offline" ? "status" : "alert"}
+          className="flex items-start gap-2.5 rounded-[8px] border border-line bg-obsidian-950/70 px-3.5 py-2.5 text-xs leading-relaxed text-alabaster-300"
+        >
+          {notice.type === "offline" ? (
+            <WifiOff
+              aria-hidden="true"
+              size={14}
+              strokeWidth={1.5}
+              className="mt-0.5 shrink-0 text-alabaster-500"
+            />
+          ) : (
+            <AlertCircle
+              aria-hidden="true"
+              size={14}
+              strokeWidth={1.5}
+              className="mt-0.5 shrink-0 text-mineral-500"
+            />
+          )}
+          <span>{notice.text}</span>
+        </div>
+      ) : null}
+
       <form ref={formRef} action={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
           <label htmlFor="guestbook-name" className="meta-label">
@@ -118,11 +166,14 @@ export default function GuestbookForm() {
         </div>
 
         <div className="flex justify-end">
-          <SubmitButton />
+          <SubmitButton disabled={notice?.type === "offline"} />
         </div>
       </form>
 
-      <GuestbookList entries={optimisticEntries} />
+      <GuestbookList
+        entries={optimisticEntries}
+        offline={notice?.type === "offline"}
+      />
     </div>
   );
 }

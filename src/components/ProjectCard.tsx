@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Project } from "@/lib/projects";
+import PointerSheenCard from "./PointerSheenCard";
 
 function ProjectLink({
   href,
@@ -45,12 +46,14 @@ export function ProjectCard({
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <article
+    <PointerSheenCard
+      as="article"
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-obsidian-900/50 transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] hover:border-line-strong hover:bg-obsidian-900/80",
+        "flex h-full flex-col overflow-hidden rounded-[8px] border border-line bg-obsidian-900/50 transition-[border-color,background-color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] hover:border-line-strong hover:bg-obsidian-900/80",
         featured && "lg:grid lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]",
       )}
     >
+      {/* Media frame */}
       <div
         className={cn(
           "relative overflow-hidden bg-obsidian-950",
@@ -66,6 +69,7 @@ export function ProjectCard({
 
         <div className="relative aspect-[16/10] p-4 sm:p-5">
           <div className="flex h-full flex-col overflow-hidden rounded-[6px] border border-line bg-obsidian-950/85">
+            {/* Browser chrome dots */}
             <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
               <span
                 aria-hidden="true"
@@ -110,6 +114,7 @@ export function ProjectCard({
         </div>
       </div>
 
+      {/* Content */}
       <div className={cn("flex flex-1 flex-col p-5 sm:p-6", featured && "lg:p-8")}>
         <div className="flex items-center justify-between gap-3">
           <span className="meta-label">
@@ -177,6 +182,6 @@ export function ProjectCard({
           </span>
         </div>
       </div>
-    </article>
+    </PointerSheenCard>
   );
 }

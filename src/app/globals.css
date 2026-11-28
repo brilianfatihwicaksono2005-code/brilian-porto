@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* Lenis smooth-scroll base styles (inlined to avoid Turbopack CSS-loader crash) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
 @theme {
   /* Fonts (dihubungkan dari next/font/google di layout.tsx) */
   --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
@@ -44,6 +72,7 @@
 
 html {
   background-color: var(--color-obsidian-950);
+  overflow-x: clip;
 }
 
 body {

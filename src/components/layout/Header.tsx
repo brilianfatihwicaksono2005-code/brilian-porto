@@ -139,7 +139,11 @@ export default function Header() {
           onMouseEnter={() => setExpanded(true)}
           onMouseLeave={() => setExpanded(false)}
           onFocusCapture={() => setExpanded(true)}
-          onBlurCapture={() => setExpanded(false)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setExpanded(false);
+            }
+          }}
         >
           <ul
             className={cn(
@@ -167,11 +171,15 @@ export default function Header() {
                       <motion.span
                         layoutId="nav-active-indicator"
                         className="absolute inset-0 rounded-[6px] bg-mineral-tint"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 32,
-                        }}
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : {
+                                type: "spring",
+                                stiffness: 380,
+                                damping: 32,
+                              }
+                        }
                       />
                     ) : null}
 
