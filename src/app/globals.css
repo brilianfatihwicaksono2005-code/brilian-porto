@@ -29,29 +29,36 @@ html.lenis body {
 }
 
 @theme {
-  /* Fonts (dihubungkan dari next/font/google di layout.tsx) */
+  /* Typography (connected from next/font/google in layout.tsx) */
   --font-sans: var(--font-mona-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular",
     monospace;
 
-  /* Surface — Deep Obsidian */
-  --color-obsidian-950: #08090b;
-  --color-obsidian-900: #0f1115;
-  --color-obsidian-800: #171a21;
+  /* Editorial Print & Architectural Surfaces (Anti-AI Warm Stone System) */
+  --color-canvas-base: #ece7de;
+  --color-surface-paper: #f7f4ee;
+  --color-surface-stone: #e1dad0;
+  --color-surface-charcoal: #181715;
 
-  /* Foreground — Cool Alabaster */
-  --color-alabaster-100: #e8ecf1;
-  --color-alabaster-300: #a5aebc;
-  --color-alabaster-500: #667080;
+  /* Typography Ink */
+  --color-ink-primary: #171614;
+  --color-ink-secondary: #4a4742;
+  --color-ink-muted: #6e6961;
+  --color-ink-inverse: #f7f4ee;
+  --color-ink-inverse-soft: #d2ccc0;
 
-  /* Accent — Muted Mineral Teal */
-  --color-mineral-500: #5eb8a6;
-  --color-mineral-300: #8fd4c6;
-  --color-mineral-tint: rgb(94 184 166 / 0.1);
+  /* Hairline Architectural Rules */
+  --color-border-hairline: rgb(23 22 20 / 0.13);
+  --color-border-strong: rgb(23 22 20 / 0.28);
+  --color-border-inverse: rgb(247 244 238 / 0.18);
 
-  /* Hairlines */
-  --color-line: rgb(232 236 241 / 0.09);
-  --color-line-strong: rgb(232 236 241 / 0.2);
+  /* Grounded Studio Pigments (Print-Grade Full Color) */
+  --color-vermilion: #d63a17;
+  --color-cobalt: #173f9d;
+  --color-forest: #0e5a44;
+  --color-ochre: #b8650a;
+  --color-plum: #6b2336;
+  --color-sage: #d5dfd8;
 
   /* Layout Tokens */
   --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
@@ -62,22 +69,43 @@ html.lenis body {
   --dur-base: 420ms;
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Marquee Animations */
+  --animate-marquee: marquee var(--duration, 32s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 32s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
 }
 
 :root {
-  --tint: var(--color-mineral-500);
   scroll-padding-top: var(--spacing-header);
-  scrollbar-color: rgb(232 236 241 / 0.2) transparent;
+  scrollbar-color: rgb(23 22 20 / 0.28) transparent;
 }
 
 html {
-  background-color: var(--color-obsidian-950);
+  background-color: var(--color-canvas-base);
   overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-obsidian-950);
-  color: var(--color-alabaster-100);
+  background-color: transparent;
+  color: var(--color-ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -85,48 +113,48 @@ body {
 }
 
 ::selection {
-  background-color: color-mix(
-    in oklab,
-    var(--color-mineral-500) 32%,
-    transparent
-  );
-  color: var(--color-alabaster-100);
+  background-color: var(--color-vermilion);
+  color: var(--color-ink-inverse);
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 1px solid var(--color-mineral-500);
+  outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
 }
 
 @layer components {
-  /* Shell: max 1400px / 88vw dengan gutter dinamis */
   .container-shell {
     width: 100%;
-    max-width: min(88vw, 1400px);
+    max-width: min(90vw, 1400px);
     margin-inline: auto;
   }
 
-  /* Vertical rhythm section */
   .section-y {
-    padding-block: clamp(4.5rem, 9vw, 9rem);
+    padding-block: clamp(4.5rem, 8.5vw, 8.5rem);
   }
 
-  /* Latar ambient halus sebagai pengganti WebGL */
-  .ambient-stage {
+  /* Daylight Warm Mineral Fallback (behind 3D canvas) */
+  .cosmic-fallback-bg {
+    background-color: var(--color-canvas-base);
     background-image:
       radial-gradient(
-        60% 45% at 50% 0%,
-        color-mix(in oklab, var(--tint) 11%, transparent),
-        transparent 70%
+        68% 60% at 88% 14%,
+        rgb(214 58 23 / 0.07),
+        transparent 72%
       ),
       radial-gradient(
-        40% 35% at 85% 20%,
-        color-mix(in oklab, var(--tint) 5%, transparent),
-        transparent 75%
+        58% 55% at 14% 48%,
+        rgb(14 90 68 / 0.06),
+        transparent 74%
+      ),
+      radial-gradient(
+        62% 52% at 80% 78%,
+        rgb(23 63 157 / 0.06),
+        transparent 74%
       );
   }
 
-  /* Utilitas Label Teknis Editorial */
+  /* Technical & Chapter Metadata Label */
   .meta-label {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -134,11 +162,102 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.14em;
     font-variant-numeric: tabular-nums;
-    color: var(--color-alabaster-500);
+    color: var(--color-ink-secondary);
+  }
+
+  /* Crisp Editorial Paper Surface */
+  .editorial-card {
+    background-color: rgb(247 244 238 / 0.92);
+    border: 1px solid var(--color-border-hairline);
+    box-shadow:
+      0 1px 2px rgb(23 22 20 / 0.04),
+      0 8px 24px -6px rgb(23 22 20 / 0.06);
+  }
+
+  /* Pointer-reactive tactile paper sheen */
+  .pointer-sheen-surface,
+  .pointer-sheen-border {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-fluid);
+  }
+
+  .pointer-sheen-surface {
+    z-index: 10;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.55),
+      transparent 70%
+    );
+  }
+
+  .pointer-sheen-border {
+    z-index: 11;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(23 22 20 / 0.24),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .magnetic-inner {
+    transition: transform var(--dur-base) var(--ease-out-expo);
   }
 }
 
-/* Aksesibilitas: matikan gerak non-esensial */
+@media (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pointer-sheen:hover .pointer-sheen-surface,
+  .pointer-sheen:hover .pointer-sheen-border {
+    opacity: 1;
+  }
+
+  .magnetic-inner {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  }
+
+  html[data-motion="on"].has-cosmic-cursor,
+  html[data-motion="on"].has-cosmic-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Manual motion toggle: mirror reduced-motion behaviour when [MOTION: OFF] */
+html[data-motion="off"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-motion="off"] .animate-marquee,
+html[data-motion="off"] .animate-marquee-vertical {
+  animation: none !important;
+  transform: none !important;
+}
+
+html[data-motion="off"] .magnetic-inner {
+  transform: none !important;
+}
+
+/* Accessibility: respect OS reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -151,5 +270,11 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
+    transform: none !important;
   }
 }
