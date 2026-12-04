@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Github, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import GuestbookForm from "./GuestbookForm";
+import Reveal from "./Reveal";
 
 const email = "brilianfatih7i@gmail.com";
 
@@ -18,6 +19,12 @@ const links = [
     value: "github.com/brilianfatihwicaksono2005-code",
     href: "https://github.com/brilianfatihwicaksono2005-code",
     icon: Github,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/brilian-fatih",
+    href: "https://www.linkedin.com",
+    icon: Linkedin,
   },
 ] as const;
 
@@ -49,26 +56,36 @@ export default function GuestbookSection() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-line">
+    <section
+      id="contact"
+      className="scroll-mt-24 border-t border-border-hairline"
+    >
       <div className="container-shell section-y">
         <div className="grid gap-12 md:grid-cols-12 md:gap-x-[3.5vw]">
           <div className="md:col-span-5">
-            <p className="meta-label">05 // Contact</p>
-            <h2 className="mt-4 max-w-[18ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.2] tracking-[-0.02em] text-alabaster-100">
-              Let&apos;s build something reliable.
-            </h2>
-            <p className="mt-4 max-w-[42ch] text-sm leading-[1.65] text-alabaster-300">
-              Open to software engineering roles, full-stack work, and system
-              architecture challenges. The fastest way to reach me is email.
+            <Reveal>
+              <p className="meta-label font-semibold text-vermilion">
+                CHAPTER .06 // CONTACT
+              </p>
+              <h2 className="mt-4 max-w-[16ch] text-balance text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-primary">
+                Let&apos;s build something bold.
+              </h2>
+            </Reveal>
+            <p className="mt-4 max-w-[42ch] text-sm leading-[1.7] text-ink-secondary sm:text-base">
+              Open to software engineering internships, full-stack product
+              roles, UI/UX collaborations, and IoT systems work.
             </p>
 
-            <ul className="mt-10 border-t border-line">
+            <ul className="mt-10 border-t border-border-hairline">
               {links.map(({ label, value, href, icon: Icon }) => {
                 const external = href.startsWith("http");
                 const isEmail = label === "Email";
 
                 return (
-                  <li key={label} className="border-b border-line">
+                  <li
+                    key={label}
+                    className="border-b border-border-hairline"
+                  >
                     <div className="flex items-center gap-2">
                       <a
                         href={href}
@@ -80,15 +97,18 @@ export default function GuestbookSection() {
                         <Icon
                           aria-hidden="true"
                           size={16}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-alabaster-500 transition-colors duration-[var(--dur-fast)] group-hover:text-mineral-300"
+                          strokeWidth={1.75}
+                          className="shrink-0 text-vermilion transition-colors duration-[var(--dur-fast)] group-hover:text-cobalt"
                         />
 
                         <span className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
-                          <span className="text-sm text-alabaster-100">
-                            {label}
+                          <span className="text-sm font-medium text-ink-primary">
+                            <span className="relative">
+                              {label}
+                              <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-vermilion transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:scale-x-100" />
+                            </span>
                           </span>
-                          <span className="min-w-0 truncate text-right font-mono text-[11px] text-alabaster-500 transition-colors duration-[var(--dur-fast)] group-hover:text-alabaster-300">
+                          <span className="min-w-0 truncate text-right font-mono text-[11px] text-ink-secondary transition-colors duration-[var(--dur-fast)] group-hover:text-ink-primary">
                             {value}
                           </span>
                         </span>
@@ -96,8 +116,8 @@ export default function GuestbookSection() {
                         <ArrowUpRight
                           aria-hidden="true"
                           size={15}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-alabaster-500 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mineral-300"
+                          strokeWidth={1.75}
+                          className="shrink-0 text-ink-muted transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-vermilion"
                         />
                       </a>
 
@@ -108,19 +128,19 @@ export default function GuestbookSection() {
                           aria-label={
                             isCopied ? "Email copied" : "Copy email address"
                           }
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] px-2 py-1.5 text-[11px] text-alabaster-500 transition-colors duration-[var(--dur-fast)] hover:bg-obsidian-900 hover:text-alabaster-100"
+                          className="editorial-card inline-flex shrink-0 items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-[11px] font-medium text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-vermilion hover:bg-vermilion hover:text-ink-inverse"
                         >
                           {isCopied ? (
                             <Check
                               aria-hidden="true"
                               size={14}
-                              strokeWidth={1.5}
+                              strokeWidth={1.75}
                             />
                           ) : (
                             <Copy
                               aria-hidden="true"
                               size={14}
-                              strokeWidth={1.5}
+                              strokeWidth={1.75}
                             />
                           )}
                           <span className="hidden sm:inline">
@@ -134,12 +154,12 @@ export default function GuestbookSection() {
               })}
             </ul>
 
-            <p className="meta-label mt-6 flex items-center gap-2">
+            <p className="meta-label mt-6 flex items-center gap-2 text-ink-secondary">
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-mineral-500"
+                className="size-2 rounded-full bg-forest"
               />
-              Demak, ID · GMT+7
+              Demak / Yogyakarta, ID · GMT+7
             </p>
 
             <span role="status" aria-live="polite" className="sr-only">
@@ -148,12 +168,14 @@ export default function GuestbookSection() {
           </div>
 
           <div className="md:col-span-6 md:col-start-7">
-            <div className="rounded-[8px] border border-line bg-obsidian-900/50 p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
-                <h3 className="text-lg font-normal text-alabaster-100">
+            <div className="editorial-card rounded-[12px] p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
+                <h3 className="text-lg font-semibold text-ink-primary">
                   Guestbook
                 </h3>
-                <span className="meta-label">Leave a mark</span>
+                <span className="meta-label font-semibold text-cobalt">
+                  Leave a mark
+                </span>
               </div>
 
               <div className="pt-5">

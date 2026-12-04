@@ -11,9 +11,9 @@ export default function Home() {
     <main className="min-h-dvh">
       <Hero />
       <About />
-      <Timeline />
       <Skills />
       <Projects />
+      <Timeline />
       <GuestbookSection />
       <SiteFooter />
     </main>

@@ -1,104 +1,237 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, FileText, Sparkles } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useMotionEnabled } from "@/lib/motion";
+import MagneticCTA from "./MagneticCTA";
 
-const specs = [
-  { label: "Base", value: "Demak, ID" },
-  { label: "Focus", value: "Full-stack" },
-  { label: "Stack", value: "TypeScript" },
-  { label: "Status", value: "Open to work" },
+const telemetry = [
+  { label: "Institution", value: "UGM · D-IV TRPL", accent: "text-ink-primary" },
+  { label: "Academic GPA", value: "3.70 / 4.00", accent: "text-forest" },
+  { label: "Base", value: "Demak / Yogyakarta, ID", accent: "text-ink-primary" },
+  { label: "Focus", value: "Full-Stack & UI/UX", accent: "text-cobalt" },
 ];
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const ROLES = [
+  "FULLSTACK DEVELOPER",
+  "UI/UX DESIGNER",
+  "MOBILE ENGINEER",
+  "IOT SYSTEMS",
+  "GAME ENVIRONMENT",
+];
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function LiveWibClock() {
+  const [time, setTime] = useState<string>("--:-- WIB");
+
+  useEffect(() => {
+    const format = () => {
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(now);
+        setTime(`${formatted} WIB`);
+      } catch {
+        setTime("GMT+7 WIB");
+      }
+    };
+
+    format();
+    const timer = window.setInterval(format, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return <span className="meta-label text-ink-secondary">{time}</span>;
+}
 
 export default function Hero() {
-  const reduceMotion = useReducedMotion();
+  const motionOn = useMotionEnabled();
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const line1X = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const line2X = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const heroExitScale = useTransform(scrollYProgress, [0.5, 1], [1, 0.92]);
+  const heroExitOpacity = useTransform(scrollYProgress, [0.55, 1], [1, 0.2]);
 
   return (
-    <section id="top" className="relative overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="ambient-stage pointer-events-none absolute inset-0 -z-10"
-      />
+    <section
+      id="top"
+      ref={heroRef}
+      className="relative flex min-h-dvh flex-col justify-between overflow-x-clip pt-[var(--spacing-header)]"
+    >
+      <motion.div
+        style={
+          motionOn
+            ? { scale: heroExitScale, opacity: heroExitOpacity }
+            : undefined
+        }
+        className="container-shell flex flex-1 origin-center flex-col justify-between gap-10 pb-8 pt-6 will-change-transform sm:pt-10"
+      >
+        {/* Top Meta Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-hairline pb-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="meta-label font-semibold text-vermilion">
+              CHAPTER .01 // INTRO
+            </span>
+            <LiveWibClock />
+          </div>
 
-      <div className="container-shell flex min-h-[calc(100dvh_-_var(--spacing-header))] flex-col justify-center pb-[clamp(4.5rem,9vw,9rem)] pt-[calc(var(--spacing-header)_+_clamp(3rem,7vw,6rem))]">
-        <div className="grid grid-cols-1 gap-y-12 md:grid-cols-12 md:gap-x-[3.5vw]">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="md:col-span-8"
-          >
-            <p className="meta-label flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="size-1.5 rounded-full bg-mineral-500"
-              />
-              00 // Software Engineer
-            </p>
+          <div className="inline-flex items-center gap-2 rounded-full border border-forest/30 bg-surface-paper px-3.5 py-1.5">
+            <span
+              aria-hidden="true"
+              className="size-2 animate-pulse rounded-full bg-forest"
+            />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-primary">
+              OPEN FOR WORK — 2026
+            </span>
+          </div>
+        </div>
 
-            <h1 className="mt-6 max-w-[16ch] text-balance text-[clamp(2.5rem,6vw,5.25rem)] font-light leading-[1.08] tracking-[-0.03em] text-alabaster-100">
-              I build clean, reliable software that ships.
-            </h1>
+        {/* Giant Full-Width Kinetic Typography */}
+        <div className="my-auto py-2">
+          <h1 className="sr-only">
+            Brilian Fatih Wicaksono — Full-Stack Developer &amp; UI/UX Designer
+          </h1>
 
-            <p className="mt-6 max-w-[58ch] text-base leading-[1.65] text-alabaster-300 sm:text-[1.0625rem]">
-              Full-stack developer focused on system architecture, clean code,
-              and production-ready products. I turn complex problems into
-              simple, maintainable systems.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="group inline-flex h-11 items-center gap-2 rounded-[8px] bg-mineral-500 px-5 text-sm font-medium text-obsidian-950 transition-colors duration-[var(--dur-fast)] hover:bg-mineral-300"
+          <div aria-hidden="true" className="space-y-1 sm:space-y-2">
+            <div className="overflow-hidden">
+              <motion.p
+                initial={motionOn ? { y: "100%", opacity: 0 } : false}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.75, ease: EASE }}
+                style={motionOn ? { x: line1X } : undefined}
+                className="text-[clamp(3.25rem,12.5vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink-primary will-change-transform"
               >
-                View selected work
-                <ArrowUpRight
-                  aria-hidden="true"
-                  size={16}
-                  strokeWidth={1.5}
-                  className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
+                BRILIAN
+              </motion.p>
+            </div>
+
+            <div className="overflow-hidden">
+              <motion.p
+                initial={motionOn ? { y: "100%", opacity: 0 } : false}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.85, ease: EASE, delay: 0.08 }}
+                style={motionOn ? { x: line2X } : undefined}
+                className="text-[clamp(2.35rem,8.4vw,6.85rem)] font-bold leading-[0.94] tracking-[-0.04em] text-vermilion will-change-transform"
+              >
+                FATIH WICAKSONO
+              </motion.p>
+            </div>
+          </div>
+        </div>
+
+        {/* Balanced Bottom Grid */}
+        <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-x-[3.5vw]">
+          <motion.div
+            initial={motionOn ? { opacity: 0, y: 16 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: EASE, delay: 0.14 }}
+            className="md:col-span-7"
+          >
+            <p className="max-w-[54ch] text-base leading-[1.65] text-ink-secondary sm:text-lg">
+              Software Engineering Technology student at Universitas Gadjah Mada
+              building clean, production-grade full-stack web apps, Flutter
+              mobile interfaces, IoT monitoring pipelines, and desktop systems.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <MagneticCTA>
+                <a
+                  href="#work"
+                  className="group inline-flex h-12 items-center gap-2 rounded-[8px] bg-ink-primary px-6 text-sm font-semibold text-ink-inverse transition-[transform,background-color] duration-[var(--dur-fast)] hover:-translate-y-0.5 hover:bg-vermilion"
+                >
+                  Explore Selected Works
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    size={16}
+                    strokeWidth={1.75}
+                    className="transition-transform duration-[var(--dur-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </a>
+              </MagneticCTA>
+
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-[8px] border border-line px-5 text-sm font-medium text-alabaster-100 transition-colors duration-[var(--dur-fast)] hover:border-line-strong hover:bg-obsidian-900"
+                className="editorial-card inline-flex h-12 items-center gap-2 rounded-[8px] px-5 text-sm font-semibold text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-border-strong hover:bg-surface-paper"
               >
-                <FileText aria-hidden="true" size={16} strokeWidth={1.5} />
-                Download resume
+                <FileText aria-hidden="true" size={16} strokeWidth={1.75} />
+                See My Resume
               </a>
             </div>
           </motion.div>
 
           <motion.aside
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            initial={motionOn ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.12 }}
-            className="md:col-span-4 md:self-end"
-            aria-label="Profile summary"
+            transition={{ duration: 0.65, ease: EASE, delay: 0.22 }}
+            aria-label="Quick Profile Telemetry"
+            className="editorial-card rounded-[10px] p-5 md:col-span-5"
           >
-            <dl className="grid grid-cols-2 border-l border-t border-line">
-              {specs.map((spec) => (
-                <div
-                  key={spec.label}
-                  className="border-b border-r border-line p-4"
-                >
-                  <dt className="meta-label">{spec.label}</dt>
-                  <dd className="mt-2 text-sm text-alabaster-100">
-                    {spec.value}
+            <div className="mb-3 flex items-center justify-between border-b border-border-hairline pb-2.5">
+              <span className="meta-label text-ink-secondary">
+                QUICK PROFILE TELEMETRY
+              </span>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+                LIVE
+              </span>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-4">
+              {telemetry.map((item) => (
+                <div key={item.label}>
+                  <dt className="meta-label text-[10px] text-ink-muted">
+                    {item.label}
+                  </dt>
+                  <dd
+                    className={`mt-1 text-sm font-semibold tracking-[-0.01em] ${item.accent}`}
+                  >
+                    {item.value}
                   </dd>
                 </div>
               ))}
             </dl>
-            <p className="meta-label mt-4 leading-relaxed">
-              Software Engineering Technology
-              <br />
-              Universitas Gadjah Mada
-            </p>
           </motion.aside>
+        </div>
+      </motion.div>
+
+      {/* Hero Closing — Infinite Kinetic Marquee Ribbon */}
+      <div className="relative w-full overflow-hidden border-y border-ink-primary bg-surface-charcoal py-3 text-ink-inverse">
+        <div className="group flex overflow-hidden [--duration:26s] [--gap:2rem] [gap:var(--gap)]">
+          {[0, 1, 2].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup > 0}
+              className="animate-marquee flex shrink-0 items-center [gap:var(--gap)]"
+            >
+              {ROLES.map((role) => (
+                <span
+                  key={`${dup}-${role}`}
+                  className="inline-flex items-center gap-4 whitespace-nowrap font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-inverse sm:text-sm"
+                >
+                  <span>{role}</span>
+                  <Sparkles
+                    aria-hidden="true"
+                    size={14}
+                    strokeWidth={1.75}
+                    className="text-vermilion"
+                  />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -28,34 +28,36 @@ const elsewhere = [
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-line">
-      <div className="container-shell section-y">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-x-[3.5vw]">
+    <footer className="border-t border-border-hairline pb-20 lg:pb-24">
+      <div className="container-shell pt-14 pb-8 sm:pt-20">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-x-[3.5vw]">
           <div>
-            <p className="meta-label">06 // ELSEWHERE</p>
-            <h2 className="mt-4 max-w-[20ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.2] tracking-[-0.02em] text-alabaster-100">
-              Find me elsewhere.
+            <p className="meta-label font-semibold text-cobalt">
+              ELSEWHERE // CONNECT
+            </p>
+            <h2 className="mt-3 max-w-[20ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink-primary">
+              Ready to ship your next product.
             </h2>
             <a
               href={`mailto:${email}`}
-              className="group mt-6 inline-flex items-center gap-2 text-sm text-alabaster-300 transition-colors duration-[var(--dur-fast)] hover:text-mineral-300"
+              className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink-secondary transition-colors duration-[var(--dur-fast)] hover:text-vermilion"
             >
               <span className="relative">
                 {email}
-                <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-mineral-500 transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:scale-x-100" />
+                <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-vermilion transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:scale-x-100" />
               </span>
               <ArrowUpRight
                 aria-hidden="true"
                 size={15}
-                strokeWidth={1.5}
+                strokeWidth={1.75}
                 className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
             </a>
           </div>
 
-          <ul className="border-t border-line">
+          <ul className="border-t border-border-hairline">
             {elsewhere.map(({ label, value, href, icon: Icon, external }) => (
-              <li key={label} className="border-b border-line">
+              <li key={label} className="border-b border-border-hairline">
                 <a
                   href={href}
                   {...(external
@@ -67,20 +69,22 @@ export default function SiteFooter() {
                     <Icon
                       aria-hidden="true"
                       size={15}
-                      strokeWidth={1.5}
-                      className="text-alabaster-500 transition-colors duration-[var(--dur-fast)] group-hover:text-mineral-300"
+                      strokeWidth={1.75}
+                      className="text-cobalt transition-colors duration-[var(--dur-fast)] group-hover:text-vermilion"
                     />
-                    <span className="text-sm text-alabaster-100">{label}</span>
+                    <span className="text-sm font-medium text-ink-primary">
+                      {label}
+                    </span>
                   </span>
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="truncate font-mono text-[11px] text-alabaster-500">
+                    <span className="truncate font-mono text-[11px] text-ink-muted">
                       {value}
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
                       size={14}
-                      strokeWidth={1.5}
-                      className="shrink-0 text-alabaster-500 transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-mineral-300"
+                      strokeWidth={1.75}
+                      className="shrink-0 text-ink-muted transition-[transform,color] duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-vermilion"
                     />
                   </span>
                 </a>
@@ -89,14 +93,24 @@ export default function SiteFooter() {
           </ul>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="meta-label">
+        {/* Oversized Editorial Wordmark */}
+        <div className="mt-14 overflow-hidden border-t border-border-hairline pt-8">
+          <p
+            aria-hidden="true"
+            className="select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
+          >
+            BRILIAN
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-3 border-t border-border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="meta-label text-ink-muted">
             © 2026 Brilian Fatih Wicaksono. All rights reserved.
           </p>
-          <p className="meta-label flex items-center gap-2">
+          <p className="meta-label flex items-center gap-2 text-ink-secondary">
             <span
               aria-hidden="true"
-              className="size-1.5 rounded-full bg-mineral-500"
+              className="size-1.5 rounded-full bg-forest"
             />
             Demak, ID · GMT+7
           </p>

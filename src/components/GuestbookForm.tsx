@@ -22,7 +22,7 @@ function SubmitButton({ disabled }: { disabled?: boolean }) {
     <button
       type="submit"
       disabled={pending || disabled}
-      className="inline-flex items-center gap-2 rounded-[8px] bg-mineral-500 px-4 py-2.5 text-sm font-medium text-obsidian-950 transition-colors duration-[var(--dur-fast)] hover:bg-mineral-300 disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex items-center gap-2 rounded-[8px] bg-ink-primary px-4 py-2.5 text-sm font-semibold text-ink-inverse transition-[transform,background-color] duration-[var(--dur-fast)] hover:-translate-y-0.5 hover:bg-vermilion disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <>
@@ -112,21 +112,21 @@ export default function GuestbookForm() {
       {notice ? (
         <div
           role={notice.type === "offline" ? "status" : "alert"}
-          className="flex items-start gap-2.5 rounded-[8px] border border-line bg-obsidian-950/70 px-3.5 py-2.5 text-xs leading-relaxed text-alabaster-300"
+          className="flex items-start gap-2.5 rounded-[8px] border border-border-hairline bg-surface-stone/65 px-3.5 py-2.5 text-xs leading-relaxed text-ink-primary"
         >
           {notice.type === "offline" ? (
             <WifiOff
               aria-hidden="true"
               size={14}
-              strokeWidth={1.5}
-              className="mt-0.5 shrink-0 text-alabaster-500"
+              strokeWidth={1.75}
+              className="mt-0.5 shrink-0 text-ochre"
             />
           ) : (
             <AlertCircle
               aria-hidden="true"
               size={14}
-              strokeWidth={1.5}
-              className="mt-0.5 shrink-0 text-mineral-500"
+              strokeWidth={1.75}
+              className="mt-0.5 shrink-0 text-vermilion"
             />
           )}
           <span>{notice.text}</span>
@@ -135,7 +135,10 @@ export default function GuestbookForm() {
 
       <form ref={formRef} action={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <label htmlFor="guestbook-name" className="meta-label">
+          <label
+            htmlFor="guestbook-name"
+            className="meta-label text-ink-secondary"
+          >
             Name
           </label>
           <input
@@ -146,12 +149,15 @@ export default function GuestbookForm() {
             maxLength={40}
             autoComplete="off"
             placeholder="Your name"
-            className="w-full rounded-[8px] border border-line bg-obsidian-950 p-3 text-sm text-alabaster-100 transition-colors duration-[var(--dur-fast)] placeholder:text-alabaster-500 focus:border-mineral-500 focus:outline-none"
+            className="w-full rounded-[8px] border border-border-hairline bg-canvas-base/75 p-3 text-sm text-ink-primary transition-colors duration-[var(--dur-fast)] placeholder:text-ink-muted focus:border-cobalt"
           />
         </div>
 
         <div className="flex flex-col gap-2">
-          <label htmlFor="guestbook-message" className="meta-label">
+          <label
+            htmlFor="guestbook-message"
+            className="meta-label text-ink-secondary"
+          >
             Message
           </label>
           <textarea
@@ -161,7 +167,7 @@ export default function GuestbookForm() {
             maxLength={280}
             rows={3}
             placeholder="Your message"
-            className="w-full resize-none rounded-[8px] border border-line bg-obsidian-950 p-3 text-sm text-alabaster-100 transition-colors duration-[var(--dur-fast)] placeholder:text-alabaster-500 focus:border-mineral-500 focus:outline-none"
+            className="w-full resize-none rounded-[8px] border border-border-hairline bg-canvas-base/75 p-3 text-sm text-ink-primary transition-colors duration-[var(--dur-fast)] placeholder:text-ink-muted focus:border-cobalt"
           />
         </div>
 

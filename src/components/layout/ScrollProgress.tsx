@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useMotionEnabled } from "@/lib/motion";
 
 export default function ScrollProgress() {
-  const reduceMotion = useReducedMotion();
+  const motionOn = useMotionEnabled();
   const { scrollYProgress } = useScroll();
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -15,8 +16,8 @@ export default function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-mineral-500"
-      style={{ scaleX: reduceMotion ? scrollYProgress : smoothProgress }}
+      className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-vermilion"
+      style={{ scaleX: motionOn ? smoothProgress : scrollYProgress }}
     />
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { GuestbookEntry } from "@/lib/guestbook";
+import { useMotionEnabled } from "@/lib/motion";
 
 function formatRelativeTime(input: string): string {
   const then = new Date(input).getTime();
@@ -33,18 +34,18 @@ export default function GuestbookList({
   entries: GuestbookEntry[];
   offline?: boolean;
 }) {
-  const reduceMotion = useReducedMotion();
+  const motionOn = useMotionEnabled();
 
   return (
-    <ul className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1">
+    <ul className="flex max-h-[380px] flex-col gap-2 overflow-y-auto pr-1">
       <AnimatePresence initial={false}>
         {entries.length === 0 ? (
           <motion.li
             key="empty"
-            initial={reduceMotion ? false : { opacity: 0 }}
+            initial={motionOn ? { opacity: 0 } : false}
             animate={{ opacity: 1 }}
-            exit={reduceMotion ? undefined : { opacity: 0 }}
-            className="rounded-[8px] border border-line bg-obsidian-950/60 p-4 text-center text-xs text-alabaster-500"
+            exit={motionOn ? { opacity: 0 } : undefined}
+            className="rounded-[8px] border border-border-hairline bg-canvas-base/65 p-4 text-center text-xs text-ink-muted"
           >
             {offline
               ? "Guestbook entries are unavailable while offline."
@@ -54,30 +55,30 @@ export default function GuestbookList({
           entries.map((entry) => (
             <motion.li
               key={entry.id}
-              layout={!reduceMotion}
-              initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+              layout={motionOn}
+              initial={motionOn ? { opacity: 0, y: -8 } : false}
               animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+              exit={motionOn ? { opacity: 0, y: -8 } : undefined}
               transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { type: "spring", damping: 26, stiffness: 220 }
+                motionOn
+                  ? { type: "spring", damping: 26, stiffness: 220 }
+                  : { duration: 0 }
               }
-              className={`rounded-[8px] border border-line bg-obsidian-950/60 p-3.5 transition-opacity duration-[var(--dur-fast)] ${
+              className={`rounded-[8px] border border-border-hairline bg-canvas-base/75 p-3.5 transition-opacity duration-[var(--dur-fast)] ${
                 entry.pending ? "opacity-60" : "opacity-100"
               }`}
             >
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
-                <span className="truncate text-sm text-alabaster-100">
+                <span className="truncate text-sm font-medium text-ink-primary">
                   {entry.name}
                 </span>
-                <span className="meta-label shrink-0 text-[10px]">
+                <span className="meta-label shrink-0 text-[10px] text-ink-muted">
                   {entry.pending
                     ? "Sending…"
                     : formatRelativeTime(entry.created_at)}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-alabaster-300">
+              <p className="text-sm leading-relaxed text-ink-secondary">
                 {entry.message}
               </p>
             </motion.li>

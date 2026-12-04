@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Mona_Sans } from "next/font/google";
+import ChapterTransitionOverlay from "@/components/ChapterTransitionOverlay";
+import CosmicCursor from "@/components/CosmicCursor";
+import MouseGradient from "@/components/MouseGradient";
+import BottomChapterRail from "@/components/layout/BottomChapterRail";
 import Header from "@/components/layout/Header";
+import LeftChapterRail from "@/components/layout/LeftChapterRail";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+import Preloader from "@/components/Preloader";
+import CosmicSceneLoader from "@/components/three/CosmicSceneLoader";
+import { MotionProvider } from "@/lib/motion";
 import "./globals.css";
 
 const monaSans = Mona_Sans({
@@ -21,7 +29,7 @@ const jetBrainsMono = JetBrains_Mono({
 
 const siteUrl = "https://brilian-porto.vercel.app";
 const siteDescription =
-  "Portfolio of a Full-Stack Developer & UI/UX Designer from UGM.";
+  "Portfolio of Brilian Fatih Wicaksono — Full-Stack, Mobile, IoT & UI/UX Developer from Universitas Gadjah Mada.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -58,7 +66,7 @@ const personJsonLd = {
   url: siteUrl,
   image: `${siteUrl}/foto.jpg`,
   description: siteDescription,
-  jobTitle: "Software Engineer",
+  jobTitle: "Full-Stack Developer & UI/UX Designer",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universitas Gadjah Mada",
@@ -73,16 +81,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${monaSans.variable} ${jetBrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-obsidian-950 font-sans text-alabaster-100">
+      <body className="min-h-full font-sans text-ink-primary">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <SmoothScrollProvider>
-          <ScrollProgress />
-          <Header />
-          {children}
-        </SmoothScrollProvider>
+        <MotionProvider>
+          <CosmicSceneLoader />
+          <MouseGradient />
+          <ChapterTransitionOverlay />
+          <Preloader />
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <Header />
+            {children}
+            <LeftChapterRail />
+            <BottomChapterRail />
+          </SmoothScrollProvider>
+          <CosmicCursor />
+        </MotionProvider>
       </body>
     </html>
   );

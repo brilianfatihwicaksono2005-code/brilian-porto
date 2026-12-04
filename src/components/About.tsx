@@ -1,72 +1,83 @@
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import InteractivePhotoDeck from "./InteractivePhotoDeck";
+import Reveal from "./Reveal";
 import RevealWords from "./RevealWords";
 
-const facts = [
-  { label: "Degree", value: "D-IV TRPL" },
-  { label: "GPA", value: "3.70 / 4.00" },
-];
-
 const principles = [
-  "Clean architecture",
-  "Data integrity",
-  "Operational reliability",
+  { label: "Clean Architecture", dotClass: "bg-forest" },
+  { label: "Data Integrity", dotClass: "bg-cobalt" },
+  { label: "Operational Reliability", dotClass: "bg-vermilion" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-t border-line">
+    <section
+      id="about"
+      className="scroll-mt-24 border-t border-border-hairline"
+    >
       <div className="container-shell section-y">
-        <div className="grid grid-cols-1 gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-[3.5vw]">
-          <div>
-            <p className="meta-label">01 // About</p>
+        <div className="grid grid-cols-1 items-center gap-y-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-x-[4vw]">
+          <div className="flex justify-center lg:justify-start">
+            <InteractivePhotoDeck />
+          </div>
 
-            <div className="group mt-6 max-w-[18rem] overflow-hidden rounded-[8px] border border-line bg-obsidian-900">
-              <Image
-                src="/foto.jpg"
-                alt="Brilian Fatih Wicaksono"
-                width={900}
-                height={1200}
-                sizes="(min-width: 768px) 30vw, 80vw"
-                className="aspect-[3/4] w-full object-cover grayscale transition-transform duration-700 ease-[var(--ease-fluid)] group-hover:scale-[1.02]"
+          <div>
+            <Reveal>
+              <p className="meta-label font-semibold text-forest">
+                CHAPTER .02 // ABOUT ME
+              </p>
+              <h2 className="mt-4 max-w-[18ch] text-balance text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink-primary">
+                Engineering software with intent.
+              </h2>
+            </Reveal>
+
+            <div className="mt-6 max-w-[58ch] space-y-5 text-base leading-[1.7] text-ink-secondary sm:text-[1.0625rem]">
+              <RevealWords
+                text="I am Brilian Fatih Wicaksono, a Software Engineering Technology student at Universitas Gadjah Mada maintaining a 3.70 GPA, originally from Demak, Central Java."
+                highlights={{
+                  "Software Engineering": "text-forest font-semibold",
+                  "Universitas Gadjah Mada": "text-cobalt font-semibold",
+                  "3.70": "text-vermilion font-semibold",
+                }}
+              />
+              <RevealWords
+                text="From real-time Next.js IoT dashboards and Flutter mobile apps to ACID-compliant Java Swing desktop systems and UI/UX prototypes, I care about dependable data flows and interfaces that feel effortless."
+                highlights={{
+                  "UI/UX": "text-plum font-semibold",
+                  "IoT dashboards": "text-cobalt font-semibold",
+                  "Flutter mobile": "text-forest font-semibold",
+                }}
               />
             </div>
 
-            <dl className="mt-6 grid max-w-[18rem] grid-cols-2 border-l border-t border-line">
-              {facts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="border-b border-r border-line p-3.5"
-                >
-                  <dt className="meta-label">{fact.label}</dt>
-                  <dd className="mt-1.5 text-sm text-alabaster-100">
-                    {fact.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="md:pt-1">
-            <h2 className="max-w-[22ch] text-balance text-[clamp(1.75rem,3.2vw,2.75rem)] font-light leading-[1.2] tracking-[-0.02em] text-alabaster-100">
-              Engineering software with intent.
-            </h2>
-
-            <div className="mt-6 max-w-[58ch] space-y-4 text-base leading-[1.65] text-alabaster-300">
-              <RevealWords text="I am Brilian Fatih Wicaksono, a Software Engineering Technology student at Universitas Gadjah Mada, originally from Demak, Central Java." />
-              <RevealWords text="I specialize in software development and am actively seeking opportunities to enhance my expertise and contribute to a technology company. My work centers on readable code, dependable data flows, and interfaces that stay out of the user's way." />
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex h-11 items-center gap-2 rounded-[8px] bg-forest px-5 text-sm font-semibold text-ink-inverse transition-transform duration-[var(--dur-fast)] hover:-translate-y-0.5"
+              >
+                See My Resume
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={16}
+                  strokeWidth={1.75}
+                  className="transition-transform duration-[var(--dur-fast)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
             </div>
 
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-6">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-border-hairline pt-6">
               {principles.map((principle) => (
                 <li
-                  key={principle}
-                  className="meta-label flex items-center gap-2"
+                  key={principle.label}
+                  className="meta-label flex items-center gap-2 text-ink-secondary"
                 >
                   <span
                     aria-hidden="true"
-                    className="size-1 rounded-full bg-mineral-500"
+                    className={`size-1.5 rounded-full ${principle.dotClass}`}
                   />
-                  {principle}
+                  {principle.label}
                 </li>
               ))}
             </ul>
