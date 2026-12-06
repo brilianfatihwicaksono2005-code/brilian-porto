@@ -14,6 +14,7 @@ import {
   Smartphone,
 } from "lucide-react";
 import { Marquee } from "@/components/ui/marquee";
+import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
 
 type StackCategory = {
@@ -134,12 +135,11 @@ export default function Skills() {
             const SecondaryIcon =
               category.id === "vision-game" ? Gamepad2 : null;
             const code = String(index + 1).padStart(2, "0");
+            const columnParallax = [20, -16, 26][index % 3] ?? 0;
 
             return (
-              <article
-                key={category.id}
-                className="editorial-card group relative overflow-hidden rounded-[10px] p-5 transition-[transform,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-cobalt/50"
-              >
+              <ParallaxLayer key={category.id} offset={columnParallax} className="h-full" innerClassName="h-full">
+                <article className="editorial-card group relative h-full overflow-hidden rounded-[10px] p-5 transition-[transform,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-cobalt/50">
                 <div className="flex items-center justify-between gap-3 border-b border-border-hairline pb-3.5">
                   <div>
                     <span className="meta-label text-[10px] font-semibold text-cobalt">
@@ -175,7 +175,8 @@ export default function Skills() {
                     </li>
                   ))}
                 </ul>
-              </article>
+                </article>
+              </ParallaxLayer>
             );
           })}
         </div>

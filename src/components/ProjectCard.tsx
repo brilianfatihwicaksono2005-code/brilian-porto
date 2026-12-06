@@ -80,7 +80,7 @@ export function ProjectCard({
     target: mediaRef,
     offset: ["start end", "end start"],
   });
-  const mediaY = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   const shutterOpen = !motionOn || inView;
   const posterClass = POSTER_SURFACES[index % POSTER_SURFACES.length];
@@ -184,7 +184,7 @@ export function ProjectCard({
                 <div ref={mediaRef} className="relative flex-1 overflow-hidden">
                   <motion.div
                     style={motionOn ? { y: mediaY } : undefined}
-                    className="absolute inset-[-5%]"
+                    className="absolute inset-[-9%]"
                   >
                     <div className="h-full w-full transition-transform duration-[700ms] ease-[var(--ease-out-expo)] will-change-transform group-hover:scale-[1.03]">
                       {project.videoSrc ? (

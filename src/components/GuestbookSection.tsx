@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react";
 import GuestbookForm from "./GuestbookForm";
+import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
 
 const email = "brilianfatih7i@gmail.com";
@@ -62,7 +63,7 @@ export default function GuestbookSection() {
     >
       <div className="container-shell section-y">
         <div className="grid gap-12 md:grid-cols-12 md:gap-x-[3.5vw]">
-          <div className="md:col-span-5">
+          <ParallaxLayer offset={20} className="md:col-span-5">
             <Reveal>
               <p className="meta-label font-semibold text-vermilion">
                 CHAPTER .06 // CONTACT
@@ -171,9 +172,9 @@ export default function GuestbookSection() {
             <span role="status" aria-live="polite" className="sr-only">
               {isCopied ? "Email copied to clipboard" : ""}
             </span>
-          </div>
+          </ParallaxLayer>
 
-          <div className="md:col-span-6 md:col-start-7">
+          <ParallaxLayer offset={-22} className="md:col-span-6 md:col-start-7">
             <div className="editorial-card rounded-[12px] p-5 sm:p-6">
               <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
                 <h3 className="text-lg font-semibold text-ink-primary">
@@ -188,7 +189,7 @@ export default function GuestbookSection() {
                 <GuestbookForm />
               </div>
             </div>
-          </div>
+          </ParallaxLayer>
         </div>
       </div>
     </section>

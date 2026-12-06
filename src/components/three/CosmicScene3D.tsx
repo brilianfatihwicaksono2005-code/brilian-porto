@@ -330,6 +330,11 @@ function CosmicWorldRig({ motionOn }: { motionOn: boolean }) {
         cosmicPointer.normY * 0.1,
         alpha,
       );
+      sparklesGroupRef.current.position.y = THREE.MathUtils.lerp(
+        sparklesGroupRef.current.position.y,
+        (0.5 - telemetry.globalProgress) * 1.65,
+        alpha,
+      );
       const flareScale =
         1 + seamLens.intensity * 0.22 + seamPortal.intensity * 0.15;
       sparklesGroupRef.current.scale.setScalar(flareScale);

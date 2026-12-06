@@ -83,8 +83,11 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const line1X = useTransform(scrollYProgress, [0, 1], [0, -48]);
-  const line2X = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const line1X = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const line2X = useTransform(scrollYProgress, [0, 1], [0, 52]);
+  const heroTitleY = useTransform(scrollYProgress, [0, 1], [0, -34]);
+  const heroIntroY = useTransform(scrollYProgress, [0, 1], [0, -20]);
+  const telemetryY = useTransform(scrollYProgress, [0, 1], [0, -54]);
   const heroExitScale = useTransform(scrollYProgress, [0.5, 1], [1, 0.92]);
   const heroExitOpacity = useTransform(scrollYProgress, [0.55, 1], [1, 0.2]);
 
@@ -123,7 +126,10 @@ export default function Hero() {
         </div>
 
         {/* Giant Full-Width Kinetic Typography */}
-        <div className="my-auto py-2">
+        <motion.div
+          style={motionOn ? { y: heroTitleY } : undefined}
+          className="my-auto py-2 will-change-transform"
+        >
           <h1 className="sr-only">
             <span translate="no" className="notranslate">
               Brilian Fatih Wicaksono
@@ -158,7 +164,7 @@ export default function Hero() {
               </motion.p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Balanced Bottom Grid */}
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-x-[3.5vw]">
@@ -166,7 +172,8 @@ export default function Hero() {
             initial={motionOn ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE, delay: 0.14 }}
-            className="md:col-span-7"
+            style={motionOn ? { y: heroIntroY } : undefined}
+            className="md:col-span-7 will-change-transform"
           >
             <p className="max-w-[54ch] text-base leading-[1.65] text-ink-secondary sm:text-lg">
               Software Engineering Technology student at{" "}
@@ -216,8 +223,9 @@ export default function Hero() {
             initial={motionOn ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE, delay: 0.22 }}
+            style={motionOn ? { y: telemetryY } : undefined}
             aria-label="Quick Profile Telemetry"
-            className="editorial-card rounded-[10px] p-5 md:col-span-5"
+            className="editorial-card rounded-[10px] p-5 will-change-transform md:col-span-5"
           >
             <div className="mb-3 flex items-center justify-between border-b border-border-hairline pb-2.5">
               <span className="meta-label text-ink-secondary">

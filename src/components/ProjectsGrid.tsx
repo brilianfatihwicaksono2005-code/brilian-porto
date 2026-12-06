@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Project } from "@/lib/projects";
+import ParallaxLayer from "./ParallaxLayer";
 import { ProjectCard } from "./ProjectCard";
 import ProjectDetailModal, { type SelectedProject } from "./ProjectDetailModal";
 
@@ -13,29 +14,37 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
     <>
       <div className="mt-10 md:mt-14">
         {featured ? (
-          <div id="project-0" className="scroll-mt-24">
-            <ProjectCard
-              project={featured}
-              index={0}
-              featured
-              onOpen={() => setSelected({ project: featured, index: 0 })}
-            />
-          </div>
+          <ParallaxLayer offset={18} className="scroll-mt-24">
+            <div id="project-0" className="scroll-mt-24">
+              <ProjectCard
+                project={featured}
+                index={0}
+                featured
+                onOpen={() => setSelected({ project: featured, index: 0 })}
+              />
+            </div>
+          </ParallaxLayer>
         ) : null}
 
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {rest.map((project, index) => (
-            <div
+            <ParallaxLayer
               key={project.title}
-              id={`project-${index + 1}`}
-              className="scroll-mt-24"
+              offset={index % 2 === 0 ? 18 : -22}
+              className="h-full"
+              innerClassName="h-full"
             >
-              <ProjectCard
-                project={project}
-                index={index + 1}
-                onOpen={() => setSelected({ project, index: index + 1 })}
-              />
-            </div>
+              <div
+                id={`project-${index + 1}`}
+                className="h-full scroll-mt-24"
+              >
+                <ProjectCard
+                  project={project}
+                  index={index + 1}
+                  onOpen={() => setSelected({ project, index: index + 1 })}
+                />
+              </div>
+            </ParallaxLayer>
           ))}
         </div>
       </div>

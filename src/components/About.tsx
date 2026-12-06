@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import InteractivePhotoDeck from "./InteractivePhotoDeck";
+import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
 import RevealWords from "./RevealWords";
 
@@ -17,11 +18,15 @@ export default function About() {
     >
       <div className="container-shell section-y">
         <div className="grid grid-cols-1 items-center gap-y-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-x-[4vw]">
-          <div className="flex justify-center lg:justify-start">
+          <ParallaxLayer
+            offset={34}
+            className="flex justify-center lg:justify-start"
+            innerClassName="w-full flex justify-center lg:justify-start"
+          >
             <InteractivePhotoDeck />
-          </div>
+          </ParallaxLayer>
 
-          <div>
+          <ParallaxLayer offset={-20}>
             <Reveal>
               <p className="meta-label font-semibold text-forest">
                 CHAPTER .02 // ABOUT ME
@@ -96,7 +101,7 @@ export default function About() {
                 </li>
               ))}
             </ul>
-          </div>
+          </ParallaxLayer>
         </div>
       </div>
     </section>

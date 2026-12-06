@@ -1,4 +1,5 @@
 import { ArrowUpRight, FileText, Github, Mail } from "lucide-react";
+import ParallaxLayer from "@/components/ParallaxLayer";
 
 const email = "brilianfatih7i@gmail.com";
 
@@ -98,13 +99,15 @@ export default function SiteFooter() {
 
         {/* Oversized Editorial Wordmark */}
         <div className="mt-14 overflow-hidden border-t border-border-hairline pt-8">
-          <p
-            aria-hidden="true"
-            translate="no"
-            className="notranslate select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
-          >
-            BRILIAN
-          </p>
+          <ParallaxLayer offset={24}>
+            <p
+              aria-hidden="true"
+              translate="no"
+              className="notranslate select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
+            >
+              BRILIAN
+            </p>
+          </ParallaxLayer>
         </div>
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
