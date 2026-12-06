@@ -1,17 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Award, ChevronRight, Layers, MapPin } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useMotionValueEvent, type MotionValue } from "motion/react";
 import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
+import { useAboutDeckScroll } from "./AboutScrollStage";
 
 type DeckCard = {
   id: string;
   index: string;
   title: string;
   tag: string;
+};
+
+type FlipState = {
+  active: number;
+  outgoing: number | null;
+  direction: 1 | -1;
 };
 
 const CARDS: DeckCard[] = [
@@ -35,18 +42,93 @@ const CARDS: DeckCard[] = [
   },
 ];
 
+function resolveScrollStep(progress: number, current: number): number {
+  if (progress >= 0.74) return 2;
+  if (progress < 0.44) return 0;
+  if (current === 2 && progress >= 0.7) return 2;
+  if (current === 0 && progress < 0.48) return 0;
+  return 1;
+}
+
+function DeckScrollSync({
+  progress,
+  onStepChange,
+}: {
+  progress: MotionValue<number>;
+  onStepChange: (nextStep: number, direction: 1 | -1) => void;
+}) {
+  const stepRef = useRef(0);
+
+  useMotionValueEvent(progress, "change", (latest) => {
+    const nextStep = resolveScrollStep(latest, stepRef.current);
+    if (nextStep !== stepRef.current) {
+      const direction: 1 | -1 = nextStep > stepRef.current ? 1 : -1;
+      stepRef.current = nextStep;
+      onStepChange(nextStep, direction);
+    }
+  });
+
+  return null;
+}
+
 export default function InteractivePhotoDeck() {
-  const [active, setActive] = useState(0);
+  const [flip, setFlip] = useState<FlipState>({
+    active: 0,
+    outgoing: null,
+    direction: 1,
+  });
+  const activeRef = useRef(0);
+  const outgoingTimerRef = useRef<number | null>(null);
   const motionOn = useMotionEnabled();
+  const deckScrollProgress = useAboutDeckScroll();
+
+  useEffect(() => {
+    return () => {
+      if (outgoingTimerRef.current !== null) {
+        window.clearTimeout(outgoingTimerRef.current);
+      }
+    };
+  }, []);
+
+  const flipTo = useCallback(
+    (targetIndex: number, direction: 1 | -1) => {
+      if (targetIndex === activeRef.current) return;
+      const prev = activeRef.current;
+      activeRef.current = targetIndex;
+
+      if (outgoingTimerRef.current !== null) {
+        window.clearTimeout(outgoingTimerRef.current);
+        outgoingTimerRef.current = null;
+      }
+
+      if (!motionOn) {
+        setFlip({ active: targetIndex, outgoing: null, direction });
+        return;
+      }
+
+      setFlip({ active: targetIndex, outgoing: prev, direction });
+      outgoingTimerRef.current = window.setTimeout(() => {
+        outgoingTimerRef.current = null;
+        setFlip((current) =>
+          current.outgoing === prev ? { ...current, outgoing: null } : current,
+        );
+      }, 220);
+    },
+    [motionOn],
+  );
 
   function nextCard() {
-    setActive((prev) => (prev + 1) % CARDS.length);
+    flipTo((activeRef.current + 1) % CARDS.length, 1);
   }
 
-  const displayIndex = String(active + 1).padStart(2, "0");
+  const displayIndex = String(flip.active + 1).padStart(2, "0");
 
   return (
     <div className="w-full max-w-[26rem] lg:max-w-[min(26rem,48dvh)]">
+      {motionOn && deckScrollProgress ? (
+        <DeckScrollSync progress={deckScrollProgress} onStepChange={flipTo} />
+      ) : null}
+
       <div className="mb-4 flex items-center justify-between gap-4">
         <span translate="no" className="meta-label notranslate font-semibold text-forest">
           IMG {displayIndex}/0{CARDS.length}
@@ -80,35 +162,67 @@ export default function InteractivePhotoDeck() {
             nextCard();
           }
         }}
-        aria-label={`Interactive profile card ${displayIndex} of 0${CARDS.length}. Click to cycle.`}
+        aria-label={`Interactive profile card ${displayIndex} of 0${CARDS.length}. Scroll or click to flip.`}
         data-cursor="NEXT"
         className="relative aspect-[4/5] w-full cursor-pointer select-none"
       >
         {CARDS.map((card, i) => {
-          const offset = (i - active + CARDS.length) % CARDS.length;
+          const offset = (i - flip.active + CARDS.length) % CARDS.length;
           const isFront = offset === 0;
-          const rotate = offset === 0 ? 0 : offset === 1 ? 4 : -3.5;
-          const translateY = offset * 10;
-          const translateX = offset === 1 ? 10 : offset === 2 ? -8 : 0;
-          const scale = 1 - offset * 0.045;
-          const zIndex = CARDS.length - offset;
+          const isOutgoing = motionOn && flip.outgoing === i && !isFront;
+
+          const rotateZ = isOutgoing
+            ? flip.direction > 0
+              ? 10
+              : -10
+            : offset === 0
+              ? 0
+              : offset === 1
+                ? 4
+                : -3.5;
+          const rotateY = isOutgoing ? (flip.direction > 0 ? -50 : 50) : 0;
+          const translateY = isOutgoing ? -16 : offset * 10;
+          const translateX = isOutgoing
+            ? flip.direction > 0
+              ? "26%"
+              : "-26%"
+            : offset === 1
+              ? "2.5%"
+              : offset === 2
+                ? "-2%"
+                : "0%";
+          const scale = isOutgoing ? 0.97 : 1 - offset * 0.045;
+          const opacity = isOutgoing
+            ? 0.98
+            : offset === 0
+              ? 1
+              : offset === 1
+                ? 0.94
+                : 0.86;
+          const zIndex = isOutgoing ? CARDS.length + 4 : CARDS.length - offset;
 
           return (
             <motion.div
               key={card.id}
               animate={{
-                rotate,
+                rotate: rotateZ,
+                rotateY,
                 x: translateX,
                 y: translateY,
                 scale,
-                opacity: offset === 0 ? 1 : offset === 1 ? 0.94 : 0.86,
+                opacity,
               }}
               transition={
                 motionOn
-                  ? { type: "spring", stiffness: 280, damping: 24 }
+                  ? isOutgoing
+                    ? { type: "spring", stiffness: 360, damping: 28 }
+                    : { type: "spring", stiffness: 280, damping: 24 }
                   : { duration: 0 }
               }
-              style={{ zIndex }}
+              style={{
+                zIndex,
+                transformPerspective: 1200,
+              }}
               className={cn(
                 "absolute inset-0 overflow-hidden rounded-[12px] border border-border-hairline shadow-[0_20px_48px_-12px_rgb(23_22_20/0.22)]",
                 !isFront && "pointer-events-none",
