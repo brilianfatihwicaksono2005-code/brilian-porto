@@ -154,6 +154,7 @@ export function ProjectCard({
   return (
     <div ref={arcRef} className={cn("h-full", className)}>
       <motion.div
+        key={motionOn ? "arc-on" : "arc-off"}
         style={
           motionOn
             ? { scale: arcScale, opacity: arcOpacity, y: arcY }
@@ -184,7 +185,7 @@ export function ProjectCard({
                   rotateY: springTiltY,
                   transformPerspective: 1200,
                 }
-              : undefined
+              : { rotateX: 0, rotateY: 0, transformPerspective: 1200 }
           }
           whileHover={
             motionOn
@@ -256,6 +257,7 @@ export function ProjectCard({
                   {/* Parallax + Cinema Hover Zoom-In Media */}
                   <div ref={mediaRef} className="relative flex-1 overflow-hidden">
                     <motion.div
+                      key={motionOn ? "media-on" : "media-off"}
                       style={motionOn ? { y: mediaY } : undefined}
                       className="absolute inset-[-9%]"
                     >

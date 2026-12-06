@@ -33,11 +33,14 @@ export default function ParallaxLayer({
   const amplitude = motionOn ? Math.round(offset * multiplier) : 0;
   const y = useTransform(scrollYProgress, [0, 1], [amplitude, -amplitude]);
 
+  const activeParallax = motionOn && amplitude !== 0;
+
   return (
     <div ref={outerRef} className={className}>
       <motion.div
-        style={motionOn && amplitude !== 0 ? { y } : undefined}
-        className={cn(motionOn && "will-change-transform", innerClassName)}
+        key={activeParallax ? "parallax-on" : "parallax-off"}
+        style={activeParallax ? { y } : undefined}
+        className={cn(activeParallax && "will-change-transform", innerClassName)}
       >
         {children}
       </motion.div>

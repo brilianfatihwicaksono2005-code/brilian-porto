@@ -161,6 +161,8 @@ export default function Hero() {
 
   const interactiveDetails = !usePinnedHero || detailsReady;
 
+  const heroKey = motionOn ? (usePinnedHero ? "pinned" : "flow") : "static";
+
   return (
     <section
       id="top"
@@ -171,6 +173,7 @@ export default function Hero() {
       )}
     >
       <motion.div
+        key={heroKey}
         style={
           motionOn
             ? { scale: heroExitScale, opacity: heroExitOpacity }

@@ -104,7 +104,7 @@ export default function RevealWords({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.94", "start 0.56"],
+    offset: ["start 0.96", "start 0.65"],
   });
 
   const segments = useMemo(

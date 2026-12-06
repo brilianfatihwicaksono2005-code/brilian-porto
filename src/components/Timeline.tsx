@@ -405,6 +405,7 @@ export default function Timeline() {
               )}
             >
               <motion.div
+                key={usePinnedTimeline ? `pinned-${filter}` : `swipe-${filter}`}
                 ref={trackRef}
                 style={usePinnedTimeline ? { x } : undefined}
                 className="flex w-max gap-4 will-change-transform"

@@ -105,6 +105,7 @@ export default function AboutScrollStage({
               className="relative z-10 flex justify-center lg:justify-start"
             >
               <motion.div
+                key={useDesktopStage ? "pinned-deck" : "flow-deck"}
                 style={
                   useDesktopStage
                     ? {
@@ -122,6 +123,7 @@ export default function AboutScrollStage({
             </div>
 
             <motion.div
+              key={useDesktopStage ? "pinned-about" : "flow-about"}
               style={
                 useDesktopStage
                   ? { opacity: rightOpacity, y: rightY }
