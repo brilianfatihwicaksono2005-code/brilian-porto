@@ -16,6 +16,7 @@ import {
 import { Marquee } from "@/components/ui/marquee";
 import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
+import ScrollPopCard from "./ScrollPopCard";
 
 type StackCategory = {
   id: string;
@@ -139,7 +140,15 @@ export default function Skills() {
 
             return (
               <ParallaxLayer key={category.id} offset={columnParallax} className="h-full" innerClassName="h-full">
-                <article className="editorial-card group relative h-full overflow-hidden rounded-[10px] p-5 transition-[transform,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-cobalt/50">
+                <ScrollPopCard
+                  index={index}
+                  columns={3}
+                  yOffset={26}
+                  initialScale={0.94}
+                  amount={0.14}
+                  className="h-full"
+                >
+                  <article className="editorial-card group relative h-full overflow-hidden rounded-[10px] p-5 transition-[transform,border-color] duration-[var(--dur-fast)] ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-cobalt/50">
                 <div className="flex items-center justify-between gap-3 border-b border-border-hairline pb-3.5">
                   <div>
                     <span className="meta-label text-[10px] font-semibold text-cobalt">
@@ -176,26 +185,34 @@ export default function Skills() {
                   ))}
                 </ul>
                 </article>
+                </ScrollPopCard>
               </ParallaxLayer>
             );
           })}
         </div>
 
-        <div
-          translate="no"
-          className="editorial-card notranslate relative mt-8 overflow-hidden rounded-[10px] py-2.5"
+        <ScrollPopCard
+          yOffset={20}
+          initialScale={0.97}
+          amount={0.18}
+          className="mt-8"
         >
-          <Marquee pauseOnHover className="[--duration:28s]">
-            {PIPELINE_TAGS.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-[6px] border border-border-hairline bg-surface-stone/65 px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-primary"
-              >
-                {tag}
-              </span>
-            ))}
-          </Marquee>
-        </div>
+          <div
+            translate="no"
+            className="editorial-card notranslate relative overflow-hidden rounded-[10px] py-2.5"
+          >
+            <Marquee pauseOnHover className="[--duration:28s]">
+              {PIPELINE_TAGS.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-[6px] border border-border-hairline bg-surface-stone/65 px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-primary"
+                >
+                  {tag}
+                </span>
+              ))}
+            </Marquee>
+          </div>
+        </ScrollPopCard>
       </div>
     </section>
   );

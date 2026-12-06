@@ -220,8 +220,10 @@ export default function Hero() {
           </motion.div>
 
           <motion.aside
-            initial={motionOn ? { opacity: 0, y: 16 } : false}
-            animate={{ opacity: 1, y: 0 }}
+            initial={
+              motionOn ? { opacity: 0, y: 18, scale: 0.96 } : false
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, ease: EASE, delay: 0.22 }}
             style={motionOn ? { y: telemetryY } : undefined}
             aria-label="Quick Profile Telemetry"

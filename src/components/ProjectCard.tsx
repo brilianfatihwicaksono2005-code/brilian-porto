@@ -73,7 +73,10 @@ export function ProjectCard({
   const number = String(index + 1).padStart(2, "0");
   const motionOn = useMotionEnabled();
   const cardRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(cardRef, { once: true, amount: "some" });
+  const inView = useInView(cardRef, {
+    once: false,
+    amount: featured ? 0.08 : 0.14,
+  });
   const mediaRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -117,14 +120,17 @@ export function ProjectCard({
         initial={false}
         animate={{
           clipPath: shutterOpen ? SHUTTER_OPEN : SHUTTER_CLOSED,
-          opacity: 1,
+          opacity: shutterOpen ? 1 : 0,
+          y: shutterOpen ? 0 : 28,
+          scale: shutterOpen ? 1 : 0.96,
         }}
         transition={{
-          duration: motionOn ? (shutterOpen ? 0.7 : 0) : 0,
+          duration: motionOn ? (shutterOpen ? 0.65 : 0.25) : 0,
           ease: EASE,
-          delay: motionOn ? Math.min(index * 0.05, 0.2) : 0,
+          delay:
+            motionOn && shutterOpen ? Math.min((index % 2) * 0.08, 0.16) : 0,
         }}
-        className="h-full"
+        className="h-full will-change-transform"
       >
         <PointerSheenCard
           as="article"

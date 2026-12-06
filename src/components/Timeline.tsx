@@ -407,15 +407,31 @@ export default function Timeline() {
                   const isExpanded = Boolean(expandedIds[item.id]);
 
                   return (
-                    <article
+                    <motion.div
                       key={`${filter}-${item.id}`}
-                      className={cn(
-                        "editorial-card relative flex w-[min(84vw,25.5rem)] shrink-0 flex-col overflow-hidden rounded-[12px] p-5 transition-colors duration-[var(--dur-fast)] sm:p-6",
-                        isSelected
-                          ? "border-ochre"
-                          : "hover:border-border-strong",
-                      )}
+                      initial={
+                        motionOn ? { opacity: 0, y: 24, scale: 0.95 } : false
+                      }
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: false, amount: 0.14 }}
+                      transition={{
+                        duration: motionOn ? 0.48 : 0,
+                        ease: EASE,
+                        delay: motionOn ? Math.min((index % 3) * 0.05, 0.1) : 0,
+                      }}
+                      className="flex shrink-0 will-change-transform"
                     >
+                      <article
+                        className={cn(
+                          "editorial-card relative flex w-[min(84vw,25.5rem)] shrink-0 flex-col overflow-hidden rounded-[12px] p-5 transition-[transform,border-color,box-shadow] duration-[var(--dur-base)] ease-[var(--ease-out-expo)] sm:p-6",
+                          isSelected
+                            ? cn(
+                                "border-ochre shadow-[0_14px_34px_-10px_rgb(23_22_20/0.12)]",
+                                motionOn && "md:-translate-y-1.5",
+                              )
+                            : "hover:border-border-strong",
+                        )}
+                      >
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -525,7 +541,8 @@ export default function Timeline() {
                           </AnimatePresence>
                         </div>
                       ) : null}
-                    </article>
+                      </article>
+                    </motion.div>
                   );
                 })}
               </motion.div>

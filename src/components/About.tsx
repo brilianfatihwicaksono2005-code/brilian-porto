@@ -3,6 +3,7 @@ import InteractivePhotoDeck from "./InteractivePhotoDeck";
 import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
 import RevealWords from "./RevealWords";
+import ScrollPopCard from "./ScrollPopCard";
 
 const principles = [
   { label: "Clean Architecture", dotClass: "bg-forest" },
@@ -23,7 +24,15 @@ export default function About() {
             className="flex justify-center lg:justify-start"
             innerClassName="w-full flex justify-center lg:justify-start"
           >
-            <InteractivePhotoDeck />
+            <ScrollPopCard
+              yOffset={30}
+              initialScale={0.93}
+              initialRotate={-2}
+              amount={0.16}
+              className="flex w-full justify-center lg:justify-start"
+            >
+              <InteractivePhotoDeck />
+            </ScrollPopCard>
           </ParallaxLayer>
 
           <ParallaxLayer offset={-20}>

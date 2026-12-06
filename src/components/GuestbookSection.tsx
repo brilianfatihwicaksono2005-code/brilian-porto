@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from "lucide-react"
 import GuestbookForm from "./GuestbookForm";
 import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
+import ScrollPopCard from "./ScrollPopCard";
 
 const email = "brilianfatih7i@gmail.com";
 
@@ -175,20 +176,22 @@ export default function GuestbookSection() {
           </ParallaxLayer>
 
           <ParallaxLayer offset={-22} className="md:col-span-6 md:col-start-7">
-            <div className="editorial-card rounded-[12px] p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
-                <h3 className="text-lg font-semibold text-ink-primary">
-                  Guestbook
-                </h3>
-                <span className="meta-label font-semibold text-cobalt">
-                  Leave a mark
-                </span>
-              </div>
+            <ScrollPopCard yOffset={28} initialScale={0.95} amount={0.12}>
+              <div className="editorial-card rounded-[12px] p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">
+                  <h3 className="text-lg font-semibold text-ink-primary">
+                    Guestbook
+                  </h3>
+                  <span className="meta-label font-semibold text-cobalt">
+                    Leave a mark
+                  </span>
+                </div>
 
-              <div className="pt-5">
-                <GuestbookForm />
+                <div className="pt-5">
+                  <GuestbookForm />
+                </div>
               </div>
-            </div>
+            </ScrollPopCard>
           </ParallaxLayer>
         </div>
       </div>
