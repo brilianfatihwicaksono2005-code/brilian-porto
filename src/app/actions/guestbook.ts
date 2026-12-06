@@ -69,8 +69,20 @@ function isUnreachableError(detail: string): boolean {
     normalized.includes("econnrefused") ||
     normalized.includes("etimedout") ||
     normalized.includes("eai_again") ||
-    normalized.includes("missing supabase environment variables")
+    normalized.includes("missing supabase environment variables") ||
+    normalized.includes("<!doctype") ||
+    normalized.includes("<html") ||
+    normalized.includes("cloudflare") ||
+    normalized.includes("web server is down") ||
+    /\b(502|503|504|520|521|522|523|524|525|526)\b/.test(normalized)
   );
+}
+
+function sanitizeDetail(detail: string): string {
+  const withoutHtml = detail.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return withoutHtml.length > 160
+    ? `${withoutHtml.slice(0, 157)}...`
+    : withoutHtml;
 }
 
 export async function getGuestbookEntries(): Promise<GuestbookListResult> {
@@ -92,8 +104,8 @@ export async function getGuestbookEntries(): Promise<GuestbookListResult> {
         ok: false,
         entries: [],
         error: offline
-          ? "Guestbook is temporarily offline while the database is paused or unreachable."
-          : `Failed to load guestbook: ${detail}`,
+          ? "Guestbook is temporarily offline while the database is waking up or unreachable."
+          : `Failed to load guestbook: ${sanitizeDetail(detail)}`,
         offline,
       };
     }
@@ -109,8 +121,8 @@ export async function getGuestbookEntries(): Promise<GuestbookListResult> {
       ok: false,
       entries: [],
       error: offline
-        ? "Guestbook is temporarily offline while the database is paused or unreachable."
-        : `Failed to load guestbook: ${detail}`,
+        ? "Guestbook is temporarily offline while the database is waking up or unreachable."
+        : `Failed to load guestbook: ${sanitizeDetail(detail)}`,
       offline,
     };
   }
@@ -152,8 +164,8 @@ export async function addGuestbookEntry(
       return {
         ok: false,
         error: offline
-          ? "Unable to submit right now — the guestbook database is temporarily offline."
-          : `Failed to save entry: ${detail}`,
+          ? "Unable to submit right now — the guestbook database is waking up or temporarily offline."
+          : `Failed to save entry: ${sanitizeDetail(detail)}`,
         offline,
       };
     }
@@ -170,8 +182,8 @@ export async function addGuestbookEntry(
     return {
       ok: false,
       error: offline
-        ? "Unable to submit right now — the guestbook database is temporarily offline."
-        : `Failed to save entry: ${detail}`,
+        ? "Unable to submit right now — the guestbook database is waking up or temporarily offline."
+        : `Failed to save entry: ${sanitizeDetail(detail)}`,
       offline,
     };
   }
