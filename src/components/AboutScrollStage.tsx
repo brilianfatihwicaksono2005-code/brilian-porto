@@ -26,31 +26,31 @@ export default function AboutScrollStage({
 
   const desktopDeckScale = useTransform(
     desktopProgress,
-    [0, 0.56, 1],
+    [0, 0.68, 1],
     [1.28, 1, 1],
   );
   const desktopDeckX = useTransform(
     desktopProgress,
-    [0, 0.56, 1],
+    [0, 0.68, 1],
     ["56%", "0%", "0%"],
   );
   const desktopDeckY = useTransform(
     desktopProgress,
-    [0, 0.56, 1],
+    [0, 0.68, 1],
     ["-10px", "0px", "0px"],
   );
   const desktopDeckRotate = useTransform(
     desktopProgress,
-    [0, 0.45, 1],
+    [0, 0.56, 1],
     [-1.5, 0, 0],
   );
 
   const rightOpacity = useTransform(
     desktopProgress,
-    [0, 0.22, 0.56, 1],
+    [0, 0.28, 0.68, 1],
     [0, 0.08, 1, 1],
   );
-  const rightY = useTransform(desktopProgress, [0.18, 0.56, 1], [32, 0, 0]);
+  const rightY = useTransform(desktopProgress, [0.24, 0.68, 1], [32, 0, 0]);
 
   // Mobile fallback: scales down smoothly into home position without pinning
   const { scrollYProgress: mobileProgress } = useScroll({
@@ -75,7 +75,7 @@ export default function AboutScrollStage({
   return (
     <div
       ref={runwayRef}
-      className={cn(useDesktopStage && "lg:h-[190vh]")}
+      className={cn(useDesktopStage && "lg:h-[285vh]")}
     >
       <div
         className={cn(

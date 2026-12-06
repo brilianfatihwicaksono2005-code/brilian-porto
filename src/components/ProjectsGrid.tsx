@@ -1,31 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Project } from "@/lib/projects";
+import FeaturedProjectStage from "./FeaturedProjectStage";
 import ParallaxLayer from "./ParallaxLayer";
 import { ProjectCard } from "./ProjectCard";
 import ProjectDetailModal, { type SelectedProject } from "./ProjectDetailModal";
 
-export default function ProjectsGrid({ projects }: { projects: Project[] }) {
+export default function ProjectsGrid({
+  projects,
+  sectionHeader,
+}: {
+  projects: Project[];
+  sectionHeader?: ReactNode;
+}) {
   const [selected, setSelected] = useState<SelectedProject | null>(null);
   const [featured, ...rest] = projects;
 
   return (
     <>
-      <div className="mt-10 md:mt-14">
-        {featured ? (
-          <ParallaxLayer offset={18} className="scroll-mt-24">
-            <div id="project-0" className="scroll-mt-24">
-              <ProjectCard
-                project={featured}
-                index={0}
-                featured
-                onOpen={() => setSelected({ project: featured, index: 0 })}
-              />
-            </div>
-          </ParallaxLayer>
-        ) : null}
+      {featured ? (
+        <FeaturedProjectStage
+          project={featured}
+          sectionHeader={sectionHeader}
+          onOpen={() => setSelected({ project: featured, index: 0 })}
+        />
+      ) : null}
 
+      <div className="container-shell pb-[clamp(4.5rem,8.5vw,8.5rem)]">
         <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
           {rest.map((project, index) => (
             <ParallaxLayer

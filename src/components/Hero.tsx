@@ -97,52 +97,52 @@ export default function Hero() {
     setDetailsReady((prev) => (prev === next ? prev : next));
   });
 
-  // Giant Name Stage: opens large center-stage -> glides smoothly back to normal left layout
+  // Giant Name Stage: longer, unhurried scroll -> glides smoothly back to normal left layout
   const nameScale = useTransform(
     scrollYProgress,
-    [0, 0.48, 0.84, 1],
+    [0, 0.62, 0.88, 1],
     [isDesktop ? 1.16 : 1.05, 1, 1, 0.94],
   );
   const nameX = useTransform(
     scrollYProgress,
-    [0, 0.48, 1],
+    [0, 0.62, 1],
     [isDesktop ? "6%" : "0%", "0%", "0%"],
   );
   const nameY = useTransform(
     scrollYProgress,
-    [0, 0.48, 0.84, 1],
+    [0, 0.62, 0.88, 1],
     [isDesktop ? "12dvh" : "9dvh", "0dvh", "0dvh", "-3dvh"],
   );
 
   // Subtle horizontal split only on final exit to About
-  const line1X = useTransform(scrollYProgress, [0, 0.82, 1], [0, 0, -48]);
-  const line2X = useTransform(scrollYProgress, [0, 0.82, 1], [0, 0, 48]);
+  const line1X = useTransform(scrollYProgress, [0, 0.86, 1], [0, 0, -48]);
+  const line2X = useTransform(scrollYProgress, [0, 0.86, 1], [0, 0, 48]);
 
   // Supporting UI emerges cleanly as the giant name settles home
-  const topMetaOpacity = useTransform(scrollYProgress, [0.16, 0.44], [0, 1]);
-  const topMetaY = useTransform(scrollYProgress, [0.16, 0.44], [-14, 0]);
+  const topMetaOpacity = useTransform(scrollYProgress, [0.22, 0.56], [0, 1]);
+  const topMetaY = useTransform(scrollYProgress, [0.22, 0.56], [-14, 0]);
 
-  const bottomOpacity = useTransform(scrollYProgress, [0.22, 0.5], [0, 1]);
-  const bottomY = useTransform(scrollYProgress, [0.22, 0.5, 1], [32, 0, -18]);
+  const bottomOpacity = useTransform(scrollYProgress, [0.28, 0.62], [0, 1]);
+  const bottomY = useTransform(scrollYProgress, [0.28, 0.62, 1], [32, 0, -18]);
   const telemetryY = useTransform(
     scrollYProgress,
-    [0.24, 0.54, 1],
+    [0.3, 0.64, 1],
     [44, 0, -34],
   );
 
-  const marqueeOpacity = useTransform(scrollYProgress, [0.28, 0.54], [0, 1]);
-  const marqueeY = useTransform(scrollYProgress, [0.28, 0.54], [24, 0]);
+  const marqueeOpacity = useTransform(scrollYProgress, [0.36, 0.66], [0, 1]);
+  const marqueeY = useTransform(scrollYProgress, [0.36, 0.66], [24, 0]);
 
   const scrollCueOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
 
   const heroExitScale = useTransform(
     scrollYProgress,
-    [0, 0.84, 1],
+    [0, 0.88, 1],
     [1, 1, 0.93],
   );
   const heroExitOpacity = useTransform(
     scrollYProgress,
-    [0, 0.84, 1],
+    [0, 0.88, 1],
     [1, 1, 0.25],
   );
 
@@ -154,7 +154,7 @@ export default function Hero() {
       ref={heroRef}
       className={cn(
         "relative overflow-x-clip",
-        motionOn ? (isDesktop ? "h-[205vh]" : "h-[168vh]") : "min-h-dvh",
+        motionOn ? (isDesktop ? "h-[300vh]" : "h-[220vh]") : "min-h-dvh",
       )}
     >
       <motion.div

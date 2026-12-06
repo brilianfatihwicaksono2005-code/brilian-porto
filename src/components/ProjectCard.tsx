@@ -36,7 +36,7 @@ const POSTER_SURFACES = [
   "bg-vermilion text-ink-inverse",
 ];
 
-function ProjectLink({
+export function ProjectLink({
   href,
   label,
   icon: Icon,
