@@ -124,12 +124,12 @@ export default function InteractivePhotoDeck() {
   const displayIndex = String(flip.active + 1).padStart(2, "0");
 
   return (
-    <div className="w-full max-w-[26rem] lg:max-w-[min(26rem,48dvh)]">
+    <div className="w-full max-w-[min(22rem,88vw)] sm:max-w-[25rem] lg:max-w-[min(25rem,45dvh)]">
       {motionOn && deckScrollProgress ? (
         <DeckScrollSync progress={deckScrollProgress} onStepChange={flipTo} />
       ) : null}
 
-      <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="mb-3 flex items-center justify-between gap-4 sm:mb-4">
         <span translate="no" className="meta-label notranslate font-semibold text-forest">
           IMG {displayIndex}/0{CARDS.length}
         </span>
@@ -180,12 +180,12 @@ export default function InteractivePhotoDeck() {
               : offset === 1
                 ? 4
                 : -3.5;
-          const rotateY = isOutgoing ? (flip.direction > 0 ? -50 : 50) : 0;
-          const translateY = isOutgoing ? -16 : offset * 10;
+          const rotateY = isOutgoing ? (flip.direction > 0 ? -48 : 48) : 0;
+          const translateY = isOutgoing ? -14 : offset * 10;
           const translateX = isOutgoing
             ? flip.direction > 0
-              ? "26%"
-              : "-26%"
+              ? "22%"
+              : "-22%"
             : offset === 1
               ? "2.5%"
               : offset === 2
@@ -279,22 +279,22 @@ export default function InteractivePhotoDeck() {
               ) : null}
 
               {card.id === "academic" ? (
-                <div className="flex h-full flex-col justify-between bg-cobalt p-6 text-ink-inverse">
+                <div className="flex h-full flex-col justify-between bg-cobalt p-4 text-ink-inverse sm:p-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-inverse-soft">
-                      02 // ACADEMIC
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-inverse-soft sm:text-[11px]">
+                      02 {"//"} ACADEMIC
                     </span>
-                    <Award aria-hidden="true" size={20} strokeWidth={1.75} />
+                    <Award aria-hidden="true" size={18} strokeWidth={1.75} />
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-3 sm:space-y-4">
                     <p
                       translate="no"
-                      className="notranslate text-3xl font-bold leading-[1.08] tracking-[-0.03em]"
+                      className="notranslate text-2xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-3xl"
                     >
                       Universitas Gadjah Mada
                     </p>
-                    <p className="text-sm leading-relaxed text-ink-inverse/90">
+                    <p className="text-xs leading-relaxed text-ink-inverse/90 sm:text-sm">
                       <span translate="no" className="notranslate">
                         D-IV Software Engineering Technology (TRPL)
                       </span>
@@ -304,14 +304,14 @@ export default function InteractivePhotoDeck() {
                       </span>{" "}
                       software systems.
                     </p>
-                    <div className="grid grid-cols-2 gap-3 border-t border-white/25 pt-4">
+                    <div className="grid grid-cols-2 gap-2.5 border-t border-white/25 pt-3 sm:gap-3 sm:pt-4">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-inverse-soft">
                           Current GPA
                         </p>
                         <p
                           translate="no"
-                          className="notranslate mt-1 text-xl font-bold text-[#FDE68A]"
+                          className="notranslate mt-1 text-lg font-bold text-[#FDE68A] sm:text-xl"
                         >
                           3.70 / 4.00
                         </p>
@@ -320,7 +320,7 @@ export default function InteractivePhotoDeck() {
                         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-inverse-soft">
                           Organization
                         </p>
-                        <p className="mt-1 text-sm font-semibold">
+                        <p className="mt-1 text-xs font-semibold sm:text-sm">
                           <span translate="no" className="notranslate">
                             Imagamade
                           </span>{" "}
@@ -340,21 +340,21 @@ export default function InteractivePhotoDeck() {
               ) : null}
 
               {card.id === "craft" ? (
-                <div className="flex h-full flex-col justify-between bg-forest p-6 text-ink-inverse">
+                <div className="flex h-full flex-col justify-between bg-forest p-4 text-ink-inverse sm:p-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-inverse-soft">
-                      03 // DOMAINS
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-inverse-soft sm:text-[11px]">
+                      03 {"//"} DOMAINS
                     </span>
-                    <Layers aria-hidden="true" size={20} strokeWidth={1.75} />
+                    <Layers aria-hidden="true" size={18} strokeWidth={1.75} />
                   </div>
 
                   <div>
-                    <p className="text-3xl font-bold leading-[1.08] tracking-[-0.03em]">
+                    <p className="text-2xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-3xl">
                       End-to-End Product Engineering
                     </p>
                     <ul
                       translate="no"
-                      className="notranslate mt-5 flex flex-wrap gap-2"
+                      className="notranslate mt-3.5 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2"
                     >
                       {[
                         "Web Full-Stack",
@@ -366,7 +366,7 @@ export default function InteractivePhotoDeck() {
                       ].map((domain) => (
                         <li
                           key={domain}
-                          className="rounded-[6px] bg-surface-paper px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-primary"
+                          className="rounded-[6px] bg-surface-paper px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-ink-primary sm:px-2.5 sm:py-1.5 sm:tracking-[0.08em]"
                         >
                           {domain}
                         </li>

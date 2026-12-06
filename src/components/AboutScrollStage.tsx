@@ -4,7 +4,7 @@ import { createContext, useContext, useRef, type ReactNode } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
-import { useIsDesktop } from "@/lib/use-media-query";
+import { useIsPinnedDesktop } from "@/lib/use-media-query";
 
 const AboutDeckScrollContext = createContext<MotionValue<number> | null>(null);
 
@@ -22,7 +22,7 @@ export default function AboutScrollStage({
   const runwayRef = useRef<HTMLDivElement>(null);
   const mobileDeckRef = useRef<HTMLDivElement>(null);
   const motionOn = useMotionEnabled();
-  const isDesktop = useIsDesktop();
+  const isPinnedDesktop = useIsPinnedDesktop();
 
   // Desktop sticky runway: big centered portrait docks to left (0..0.46),
   // then holds pinned while scroll flips through deck cards 02 and 03 (0.48..1).
@@ -34,12 +34,12 @@ export default function AboutScrollStage({
   const desktopDeckScale = useTransform(
     desktopProgress,
     [0, 0.46, 1],
-    [1.28, 1, 1],
+    [1.24, 1, 1],
   );
   const desktopDeckX = useTransform(
     desktopProgress,
     [0, 0.46, 1],
-    ["56%", "0%", "0%"],
+    ["54%", "0%", "0%"],
   );
   const desktopDeckY = useTransform(
     desktopProgress,
@@ -59,7 +59,7 @@ export default function AboutScrollStage({
   );
   const rightY = useTransform(desktopProgress, [0.14, 0.46, 1], [32, 0, 0]);
 
-  // Mobile fallback: scales down smoothly and flips cards across viewport travel
+  // Mobile, tablet & compact-height fallback: scales cleanly and flips across travel
   const { scrollYProgress: mobileProgress } = useScroll({
     target: mobileDeckRef,
     offset: ["start 0.92", "center 0.52"],
@@ -68,9 +68,9 @@ export default function AboutScrollStage({
     target: mobileDeckRef,
     offset: ["start 0.82", "end 0.12"],
   });
-  const mobileDeckScale = useTransform(mobileProgress, [0, 1], [1.1, 1]);
+  const mobileDeckScale = useTransform(mobileProgress, [0, 1], [1.06, 1]);
 
-  const useDesktopStage = motionOn && isDesktop;
+  const useDesktopStage = motionOn && isPinnedDesktop;
   const activeDeckProgress = useDesktopStage
     ? desktopProgress
     : mobileFlipProgress;
@@ -90,13 +90,13 @@ export default function AboutScrollStage({
     <AboutDeckScrollContext.Provider value={activeDeckProgress}>
       <div
         ref={runwayRef}
-        className={cn(useDesktopStage && "lg:h-[350vh]")}
+        className={cn(useDesktopStage && "h-[350vh]")}
       >
         <div
           className={cn(
             "container-shell section-y",
             useDesktopStage &&
-              "lg:sticky lg:top-[var(--spacing-header)] lg:flex lg:h-[calc(100dvh_-_var(--spacing-header))] lg:items-center lg:py-8",
+              "sticky top-[var(--spacing-header)] flex h-[calc(100dvh_-_var(--spacing-header))] items-center py-6 pb-14 xl:py-8 xl:pb-16",
           )}
         >
           <div className="grid w-full grid-cols-1 items-center gap-y-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-x-[4vw]">

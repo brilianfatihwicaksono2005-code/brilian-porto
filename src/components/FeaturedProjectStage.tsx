@@ -21,7 +21,7 @@ import {
 import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
 import type { Project } from "@/lib/projects";
-import { useFinePointer, useIsDesktop } from "@/lib/use-media-query";
+import { useFinePointer, useIsPinnedDesktop } from "@/lib/use-media-query";
 import { ProjectCard, ProjectLink } from "./ProjectCard";
 import ProjectPreviewVideo from "./ProjectPreviewVideo";
 
@@ -36,11 +36,11 @@ export default function FeaturedProjectStage({
 }) {
   const runwayRef = useRef<HTMLDivElement>(null);
   const motionOn = useMotionEnabled();
-  const isDesktop = useIsDesktop();
+  const isPinnedDesktop = useIsPinnedDesktop();
   const finePointer = useFinePointer();
   const [detailsReady, setDetailsReady] = useState(false);
 
-  const useDesktopStage = motionOn && isDesktop;
+  const useDesktopStage = motionOn && isPinnedDesktop;
   const tiltEnabled = useDesktopStage && finePointer;
 
   const { scrollYProgress } = useScroll({
@@ -54,16 +54,16 @@ export default function FeaturedProjectStage({
   });
 
   // Big Video Spotlight (0.0) -> Settles cleanly into Left Card Pane (0.66 -> 1.0)
-  const videoScale = useTransform(scrollYProgress, [0, 0.66, 1], [1.18, 1, 1]);
+  const videoScale = useTransform(scrollYProgress, [0, 0.66, 1], [1.12, 1, 1]);
   const videoX = useTransform(
     scrollYProgress,
     [0, 0.66, 1],
-    ["34%", "0%", "0%"],
+    ["35%", "0%", "0%"],
   );
   const videoY = useTransform(
     scrollYProgress,
     [0, 0.66, 1],
-    ["-12dvh", "0dvh", "0dvh"],
+    ["-8dvh", "0dvh", "0dvh"],
   );
 
   // Opening Giant Project Name beneath video fades seamlessly as full card emerges
@@ -139,7 +139,7 @@ export default function FeaturedProjectStage({
 
   return (
     <div ref={runwayRef} className="relative h-[290vh]">
-      <div className="container-shell sticky top-[var(--spacing-header)] flex h-[calc(100dvh_-_var(--spacing-header))] flex-col justify-center py-6">
+      <div className="container-shell sticky top-[var(--spacing-header)] flex h-[calc(100dvh_-_var(--spacing-header))] flex-col justify-center py-4 pb-14 xl:py-6 xl:pb-16">
         <motion.div
           style={{ opacity: headerOpacity, y: headerY }}
           className={cn(
@@ -150,7 +150,7 @@ export default function FeaturedProjectStage({
           {sectionHeader}
         </motion.div>
 
-        <div id="project-0" className="relative mt-6 scroll-mt-24 lg:mt-8">
+        <div id="project-0" className="relative mt-4 scroll-mt-24 xl:mt-7">
           <motion.div
             role="button"
             tabIndex={0}
@@ -195,18 +195,18 @@ export default function FeaturedProjectStage({
                   <div className="relative aspect-[16/10]">
                     <div className="flex h-full flex-col overflow-hidden rounded-[8px] border border-border-hairline bg-surface-charcoal shadow-sm">
                       <div className="relative z-10 flex items-center justify-between gap-2 border-b border-border-hairline bg-surface-paper px-3 py-2">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex min-w-0 flex-1 items-center gap-1.5">
                           <span
                             aria-hidden="true"
-                            className="size-2 rounded-full bg-vermilion"
+                            className="size-2 shrink-0 rounded-full bg-vermilion"
                           />
                           <span
                             aria-hidden="true"
-                            className="size-2 rounded-full bg-ochre"
+                            className="size-2 shrink-0 rounded-full bg-ochre"
                           />
                           <span
                             aria-hidden="true"
-                            className="size-2 rounded-full bg-forest"
+                            className="size-2 shrink-0 rounded-full bg-forest"
                           />
                           <span
                             translate="no"
@@ -222,7 +222,7 @@ export default function FeaturedProjectStage({
                         {project.semester ? (
                           <span
                             translate="no"
-                            className="notranslate font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt"
+                            className="notranslate shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt"
                           >
                             {project.semester}
                           </span>
@@ -268,7 +268,7 @@ export default function FeaturedProjectStage({
               <motion.div
                 style={{ opacity: rightOpacity, x: rightX }}
                 className={cn(
-                  "relative z-10 flex flex-col p-6 will-change-transform lg:p-8",
+                  "relative z-10 flex flex-col p-5 will-change-transform xl:p-7",
                   !detailsReady && "pointer-events-none",
                 )}
               >
@@ -283,27 +283,27 @@ export default function FeaturedProjectStage({
 
                 <h3
                   translate="no"
-                  className="notranslate mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink-primary transition-colors duration-[var(--dur-fast)] group-hover:text-vermilion"
+                  className="notranslate mt-2.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-ink-primary transition-colors duration-[var(--dur-fast)] group-hover:text-vermilion xl:mt-3 xl:text-2xl"
                 >
                   {project.title}
                 </h3>
 
                 <p
                   translate="no"
-                  className="meta-label notranslate mt-1.5 font-semibold text-cobalt"
+                  className="meta-label notranslate mt-1 font-semibold text-cobalt xl:mt-1.5"
                 >
                   {project.role}
                 </p>
 
-                <p className="mt-4 max-w-[58ch] text-sm leading-[1.65] text-ink-secondary">
+                <p className="mt-3 max-w-[58ch] text-sm leading-[1.6] text-ink-secondary xl:mt-4 xl:leading-[1.65]">
                   {project.description}
                 </p>
 
-                <ul className="mt-5 space-y-2">
+                <ul className="mt-3.5 space-y-1.5 xl:mt-5 xl:space-y-2">
                   {project.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-2 text-sm leading-relaxed text-ink-secondary"
+                      className="flex items-start gap-2 text-xs leading-relaxed text-ink-secondary xl:text-sm"
                     >
                       <Check
                         aria-hidden="true"
@@ -318,7 +318,7 @@ export default function FeaturedProjectStage({
 
                 <ul
                   translate="no"
-                  className="notranslate mt-5 flex flex-wrap gap-1.5"
+                  className="notranslate mt-4 flex flex-wrap gap-1.5 xl:mt-5"
                 >
                   {project.stack.map((tech) => (
                     <li
@@ -330,7 +330,7 @@ export default function FeaturedProjectStage({
                   ))}
                 </ul>
 
-                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 xl:pt-6">
                   {project.demo ? (
                     <ProjectLink
                       href={project.demo}
@@ -373,7 +373,7 @@ export default function FeaturedProjectStage({
             scale: introTitleScale,
           }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-10 z-20 flex flex-col items-center px-6 text-center will-change-transform lg:bottom-14"
+          className="pointer-events-none absolute inset-x-0 bottom-14 z-20 flex flex-col items-center px-6 text-center will-change-transform xl:bottom-16"
         >
           <span className="meta-label font-semibold text-vermilion">
             01 {"//"} FEATURED SYSTEM

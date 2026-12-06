@@ -66,7 +66,7 @@ export default function SiteFooter() {
                     : {})}
                   className="group flex items-center justify-between gap-4 py-4"
                 >
-                  <span className="flex items-center gap-3">
+                  <span className="flex shrink-0 items-center gap-3">
                     <Icon
                       aria-hidden="true"
                       size={15}
@@ -80,7 +80,7 @@ export default function SiteFooter() {
                   <span className="flex min-w-0 items-center gap-2">
                     <span
                       translate="no"
-                      className="notranslate truncate font-mono text-[11px] text-ink-muted"
+                      className="notranslate max-w-[46vw] truncate font-mono text-[11px] text-ink-muted sm:max-w-none"
                     >
                       {value}
                     </span>
@@ -103,7 +103,7 @@ export default function SiteFooter() {
             <p
               aria-hidden="true"
               translate="no"
-              className="notranslate select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
+              className="notranslate select-none text-center text-[clamp(3.6rem,18vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
             >
               BRILIAN
             </p>

@@ -139,7 +139,13 @@ export default function Skills() {
             const columnParallax = [20, -16, 26][index % 3] ?? 0;
 
             return (
-              <ParallaxLayer key={category.id} offset={columnParallax} className="h-full" innerClassName="h-full">
+              <ParallaxLayer
+                key={category.id}
+                offset={columnParallax}
+                disableOnMobile
+                className="h-full"
+                innerClassName="h-full"
+              >
                 <ScrollPopCard
                   index={index}
                   columns={3}

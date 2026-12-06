@@ -24,7 +24,7 @@ export default function BottomChapterRail() {
   return (
     <nav
       aria-label="Chapter rail"
-      className="fixed bottom-4 left-1/2 z-[55] hidden -translate-x-1/2 lg:flex"
+      className="fixed bottom-4 left-1/2 z-[55] hidden -translate-x-1/2 [@media(min-width:1024px)_and_(min-height:640px)]:flex"
     >
       <ul className="flex items-center gap-1 rounded-[12px] border border-border-inverse bg-surface-charcoal/95 px-2 py-1.5 shadow-[0_14px_34px_rgb(23_22_20/0.22)]">
         {CHAPTERS.map((chapter) => {

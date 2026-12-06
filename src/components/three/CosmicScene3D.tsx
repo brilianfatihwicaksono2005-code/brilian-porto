@@ -262,13 +262,26 @@ function CosmicWorldRig({ motionOn }: { motionOn: boolean }) {
       ? Math.sin(seamExp.progress * Math.PI) * 0.24 * seamExp.intensity
       : 0;
 
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    const narrowFactor = THREE.MathUtils.clamp(
+      (aspect - 0.45) / (1.2 - 0.45),
+      0,
+      1,
+    );
+    const xSpread = THREE.MathUtils.lerp(0.24, 1, narrowFactor);
+    const camPullZ = THREE.MathUtils.lerp(2.2, 0, narrowFactor);
+    const aspectScale = THREE.MathUtils.lerp(0.76, 1, narrowFactor);
+
     colors.targetCamPos.set(
-      THREE.MathUtils.lerp(a.camPos[0], b.camPos[0], t) +
+      THREE.MathUtils.lerp(a.camPos[0], b.camPos[0], t) * xSpread +
         px +
         veilShiftX +
         orbitPitchX,
       THREE.MathUtils.lerp(a.camPos[1], b.camPos[1], t) + py + orbitPitchY,
-      THREE.MathUtils.lerp(a.camPos[2], b.camPos[2], t) + portalPushZ + velPushZ,
+      THREE.MathUtils.lerp(a.camPos[2], b.camPos[2], t) +
+        camPullZ +
+        portalPushZ +
+        velPushZ,
     );
 
     state.camera.position.lerp(colors.targetCamPos, alpha);
@@ -278,12 +291,13 @@ function CosmicWorldRig({ motionOn }: { motionOn: boolean }) {
     // Master sculpture group positioning & smooth morph weighting per chapter
     const group = groupRef.current;
     if (group) {
-      const gx = THREE.MathUtils.lerp(a.groupPos[0], b.groupPos[0], t);
+      const gx = THREE.MathUtils.lerp(a.groupPos[0], b.groupPos[0], t) * xSpread;
       const gy = THREE.MathUtils.lerp(a.groupPos[1], b.groupPos[1], t);
       const gz = THREE.MathUtils.lerp(a.groupPos[2], b.groupPos[2], t);
 
       const lensZoomZ = motionOn ? seamLens.intensity * 2.1 : 0;
-      const targetScale = motionOn ? 1 + seamLens.intensity * 0.36 : 1;
+      const targetScale =
+        aspectScale * (motionOn ? 1 + seamLens.intensity * 0.36 : 1);
 
       group.position.x = THREE.MathUtils.lerp(
         group.position.x,

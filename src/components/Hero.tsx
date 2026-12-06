@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
-import { useIsDesktop } from "@/lib/use-media-query";
+import { useIsPinnedDesktop } from "@/lib/use-media-query";
 import MagneticCTA from "./MagneticCTA";
 
 const telemetry = [
@@ -83,13 +83,16 @@ function LiveWibClock() {
 
 export default function Hero() {
   const motionOn = useMotionEnabled();
-  const isDesktop = useIsDesktop();
+  const isPinnedDesktop = useIsPinnedDesktop();
+  const usePinnedHero = motionOn && isPinnedDesktop;
   const heroRef = useRef<HTMLElement>(null);
   const [detailsReady, setDetailsReady] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ["start start", "end end"],
+    offset: usePinnedHero
+      ? ["start start", "end end"]
+      : ["start start", "end start"],
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -97,28 +100,38 @@ export default function Hero() {
     setDetailsReady((prev) => (prev === next ? prev : next));
   });
 
-  // Giant Name Stage: longer, unhurried scroll -> glides smoothly back to normal left layout
+  // Giant Name Stage (pinned desktop): unhurried scroll -> docks cleanly left
   const nameScale = useTransform(
     scrollYProgress,
     [0, 0.62, 0.88, 1],
-    [isDesktop ? 1.16 : 1.05, 1, 1, 0.94],
+    usePinnedHero ? [1.12, 1, 1, 0.94] : [1, 1, 1, 1],
   );
   const nameX = useTransform(
     scrollYProgress,
     [0, 0.62, 1],
-    [isDesktop ? "6%" : "0%", "0%", "0%"],
+    usePinnedHero ? ["4%", "0%", "0%"] : ["0%", "0%", "0%"],
   );
   const nameY = useTransform(
     scrollYProgress,
     [0, 0.62, 0.88, 1],
-    [isDesktop ? "12dvh" : "9dvh", "0dvh", "0dvh", "-3dvh"],
+    usePinnedHero
+      ? ["10dvh", "0dvh", "0dvh", "-3dvh"]
+      : ["0dvh", "-2dvh", "-3dvh", "-4dvh"],
   );
 
-  // Subtle horizontal split only on final exit to About
-  const line1X = useTransform(scrollYProgress, [0, 0.86, 1], [0, 0, -48]);
-  const line2X = useTransform(scrollYProgress, [0, 0.86, 1], [0, 0, 48]);
+  // Subtle horizontal split only on final pinned desktop exit to About
+  const line1X = useTransform(
+    scrollYProgress,
+    [0, 0.86, 1],
+    usePinnedHero ? [0, 0, -48] : [0, 0, 0],
+  );
+  const line2X = useTransform(
+    scrollYProgress,
+    [0, 0.86, 1],
+    usePinnedHero ? [0, 0, 48] : [0, 0, 0],
+  );
 
-  // Supporting UI emerges cleanly as the giant name settles home
+  // Supporting UI emerges cleanly on pinned desktop; always visible on compact screens
   const topMetaOpacity = useTransform(scrollYProgress, [0.22, 0.56], [0, 1]);
   const topMetaY = useTransform(scrollYProgress, [0.22, 0.56], [-14, 0]);
 
@@ -138,15 +151,15 @@ export default function Hero() {
   const heroExitScale = useTransform(
     scrollYProgress,
     [0, 0.88, 1],
-    [1, 1, 0.93],
+    usePinnedHero ? [1, 1, 0.93] : [1, 1, 0.98],
   );
   const heroExitOpacity = useTransform(
     scrollYProgress,
     [0, 0.88, 1],
-    [1, 1, 0.25],
+    usePinnedHero ? [1, 1, 0.25] : [1, 1, 1],
   );
 
-  const interactiveDetails = !motionOn || detailsReady;
+  const interactiveDetails = !usePinnedHero || detailsReady;
 
   return (
     <section
@@ -154,7 +167,7 @@ export default function Hero() {
       ref={heroRef}
       className={cn(
         "relative overflow-x-clip",
-        motionOn ? (isDesktop ? "h-[300vh]" : "h-[220vh]") : "min-h-dvh",
+        usePinnedHero ? "h-[300vh]" : "min-h-dvh",
       )}
     >
       <motion.div
@@ -165,33 +178,35 @@ export default function Hero() {
         }
         className={cn(
           "flex min-h-dvh origin-center flex-col justify-between pt-[var(--spacing-header)] will-change-transform",
-          motionOn && "sticky top-0 h-dvh",
+          usePinnedHero && "sticky top-0 h-dvh",
         )}
       >
-        <div className="container-shell relative flex flex-1 flex-col justify-between gap-6 pb-8 pt-6 sm:pt-8">
+        <div className="container-shell relative flex flex-1 flex-col justify-between gap-5 pb-6 pt-4 sm:gap-6 sm:pb-8 sm:pt-7">
           {/* Top Meta Bar */}
           <motion.div
             style={
-              motionOn ? { opacity: topMetaOpacity, y: topMetaY } : undefined
+              usePinnedHero
+                ? { opacity: topMetaOpacity, y: topMetaY }
+                : undefined
             }
             className={cn(
-              "flex flex-wrap items-center justify-between gap-4 border-b border-border-hairline pb-4 will-change-transform",
+              "flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-3.5 will-change-transform sm:gap-4 sm:pb-4",
               !interactiveDetails && "pointer-events-none",
             )}
           >
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span className="meta-label font-semibold text-vermilion">
                 CHAPTER .01 {"//"} INTRO
               </span>
               <LiveWibClock />
             </div>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-forest/30 bg-surface-paper px-3.5 py-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-forest/30 bg-surface-paper px-3 py-1 sm:px-3.5 sm:py-1.5">
               <span
                 aria-hidden="true"
                 className="size-2 animate-pulse rounded-full bg-forest"
               />
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-primary">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-primary sm:text-[11px]">
                 OPEN FOR WORK — 2026
               </span>
             </div>
@@ -221,7 +236,7 @@ export default function Hero() {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.75, ease: EASE }}
                   style={motionOn ? { x: line1X } : undefined}
-                  className="notranslate text-[clamp(3.25rem,12.5vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink-primary will-change-transform"
+                  className="notranslate text-[clamp(2.5rem,11.8vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink-primary will-change-transform"
                 >
                   BRILIAN
                 </motion.p>
@@ -234,14 +249,14 @@ export default function Hero() {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.85, ease: EASE, delay: 0.08 }}
                   style={motionOn ? { x: line2X } : undefined}
-                  className="notranslate text-[clamp(2.35rem,8.4vw,6.85rem)] font-bold leading-[0.94] tracking-[-0.04em] text-vermilion will-change-transform"
+                  className="notranslate text-[clamp(1.7rem,7.8vw,6.85rem)] font-bold leading-[0.94] tracking-[-0.04em] text-vermilion will-change-transform"
                 >
                   FATIH WICAKSONO
                 </motion.p>
               </div>
             </div>
 
-            {motionOn ? (
+            {usePinnedHero ? (
               <motion.p
                 style={{ opacity: scrollCueOpacity }}
                 aria-hidden="true"
@@ -256,17 +271,19 @@ export default function Hero() {
           {/* Balanced Bottom Grid */}
           <div
             className={cn(
-              "grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-x-[3.5vw]",
+              "grid grid-cols-1 items-end gap-6 sm:gap-8 md:grid-cols-12 md:gap-x-[3.5vw]",
               !interactiveDetails && "pointer-events-none",
             )}
           >
             <motion.div
               style={
-                motionOn ? { opacity: bottomOpacity, y: bottomY } : undefined
+                usePinnedHero
+                  ? { opacity: bottomOpacity, y: bottomY }
+                  : undefined
               }
               className="will-change-transform md:col-span-7"
             >
-              <p className="max-w-[54ch] text-base leading-[1.65] text-ink-secondary sm:text-lg">
+              <p className="max-w-[54ch] text-sm leading-[1.65] text-ink-secondary sm:text-base lg:text-lg">
                 Software Engineering Technology student at{" "}
                 <span translate="no" className="notranslate">
                   Universitas Gadjah Mada
@@ -282,12 +299,12 @@ export default function Hero() {
                 monitoring pipelines, and desktop systems.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <MagneticCTA>
+              <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7">
+                <MagneticCTA className="w-full sm:w-auto">
                   <a
                     href="#work"
                     tabIndex={interactiveDetails ? undefined : -1}
-                    className="group inline-flex h-12 items-center gap-2 rounded-[8px] bg-ink-primary px-6 text-sm font-semibold text-ink-inverse transition-[transform,background-color] duration-[var(--dur-fast)] hover:-translate-y-0.5 hover:bg-vermilion"
+                    className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-ink-primary px-5 text-sm font-semibold text-ink-inverse transition-[transform,background-color] duration-[var(--dur-fast)] hover:-translate-y-0.5 hover:bg-vermilion sm:h-12 sm:w-auto sm:px-6"
                   >
                     Explore Selected Works
                     <ArrowUpRight
@@ -304,7 +321,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   tabIndex={interactiveDetails ? undefined : -1}
-                  className="editorial-card inline-flex h-12 items-center gap-2 rounded-[8px] px-5 text-sm font-semibold text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-border-strong hover:bg-surface-paper"
+                  className="editorial-card inline-flex h-11 w-full items-center justify-center gap-2 rounded-[8px] px-5 text-sm font-semibold text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-border-strong hover:bg-surface-paper sm:h-12 sm:w-auto"
                 >
                   <FileText aria-hidden="true" size={16} strokeWidth={1.75} />
                   See My Resume
@@ -314,10 +331,12 @@ export default function Hero() {
 
             <motion.aside
               style={
-                motionOn ? { opacity: bottomOpacity, y: telemetryY } : undefined
+                usePinnedHero
+                  ? { opacity: bottomOpacity, y: telemetryY }
+                  : undefined
               }
               aria-label="Quick Profile Telemetry"
-              className="editorial-card rounded-[10px] p-5 will-change-transform md:col-span-5"
+              className="editorial-card rounded-[10px] p-4 will-change-transform sm:p-5 md:col-span-5"
             >
               <div className="mb-3 flex items-center justify-between border-b border-border-hairline pb-2.5">
                 <span className="meta-label text-ink-secondary">
@@ -331,7 +350,7 @@ export default function Hero() {
                 </span>
               </div>
 
-              <dl className="grid grid-cols-2 gap-4">
+              <dl className="grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:gap-4">
                 {telemetry.map((item) => (
                   <div key={item.label}>
                     <dt className="meta-label text-[10px] text-ink-muted">
@@ -354,9 +373,14 @@ export default function Hero() {
         <motion.div
           translate="no"
           style={
-            motionOn ? { opacity: marqueeOpacity, y: marqueeY } : undefined
+            usePinnedHero
+              ? { opacity: marqueeOpacity, y: marqueeY }
+              : undefined
           }
-          className="notranslate relative w-full overflow-hidden border-y border-ink-primary bg-surface-charcoal py-3 text-ink-inverse will-change-transform"
+          className={cn(
+            "notranslate relative w-full overflow-hidden border-y border-ink-primary bg-surface-charcoal py-3 text-ink-inverse will-change-transform",
+            usePinnedHero && "mb-14 xl:mb-16",
+          )}
         >
           <div className="group flex overflow-hidden [--duration:26s] [--gap:2rem] [gap:var(--gap)]">
             {[0, 1, 2].map((dup) => (

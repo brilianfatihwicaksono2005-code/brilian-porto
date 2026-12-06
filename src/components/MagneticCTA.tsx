@@ -48,7 +48,7 @@ export default function MagneticCTA({
     >
       <span
         ref={innerRef}
-        className="magnetic-inner inline-flex will-change-transform"
+        className="magnetic-inner inline-flex w-full will-change-transform"
       >
         {children}
       </span>

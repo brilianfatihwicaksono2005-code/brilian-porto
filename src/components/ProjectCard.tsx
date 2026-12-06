@@ -219,18 +219,18 @@ export function ProjectCard({
                 <div className="flex h-full flex-col overflow-hidden rounded-[8px] border border-border-hairline bg-surface-charcoal shadow-sm">
                   {/* Architectural Window Bar */}
                   <div className="relative z-10 flex items-center justify-between gap-2 border-b border-border-hairline bg-surface-paper px-3 py-2">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-1.5">
                       <span
                         aria-hidden="true"
-                        className="size-2 rounded-full bg-vermilion"
+                        className="size-2 shrink-0 rounded-full bg-vermilion"
                       />
                       <span
                         aria-hidden="true"
-                        className="size-2 rounded-full bg-ochre"
+                        className="size-2 shrink-0 rounded-full bg-ochre"
                       />
                       <span
                         aria-hidden="true"
-                        className="size-2 rounded-full bg-forest"
+                        className="size-2 shrink-0 rounded-full bg-forest"
                       />
                       <span
                         translate="no"
@@ -246,7 +246,7 @@ export function ProjectCard({
                     {project.semester ? (
                       <span
                         translate="no"
-                        className="notranslate font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt"
+                        className="notranslate shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt"
                       >
                         {project.semester}
                       </span>

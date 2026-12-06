@@ -33,6 +33,7 @@ export default function ProjectsGrid({
             <ParallaxLayer
               key={project.title}
               offset={index % 2 === 0 ? 18 : -22}
+              disableOnMobile
               className="h-full"
               innerClassName="h-full"
             >

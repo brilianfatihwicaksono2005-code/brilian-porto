@@ -64,7 +64,11 @@ export default function GuestbookSection() {
     >
       <div className="container-shell section-y">
         <div className="grid gap-12 md:grid-cols-12 md:gap-x-[3.5vw]">
-          <ParallaxLayer offset={20} className="md:col-span-5">
+          <ParallaxLayer
+            offset={20}
+            disableOnMobile
+            className="md:col-span-5"
+          >
             <Reveal>
               <p className="meta-label font-semibold text-vermilion">
                 CHAPTER .06 // CONTACT
@@ -103,7 +107,7 @@ export default function GuestbookSection() {
                           className="shrink-0 text-vermilion transition-colors duration-[var(--dur-fast)] group-hover:text-cobalt"
                         />
 
-                        <span className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                           <span className="text-sm font-medium text-ink-primary">
                             <span className="relative">
                               {label}
@@ -112,7 +116,7 @@ export default function GuestbookSection() {
                           </span>
                           <span
                             translate="no"
-                            className="notranslate min-w-0 truncate text-right font-mono text-[11px] text-ink-secondary transition-colors duration-[var(--dur-fast)] group-hover:text-ink-primary"
+                            className="notranslate min-w-0 truncate text-left font-mono text-[11px] text-ink-secondary transition-colors duration-[var(--dur-fast)] group-hover:text-ink-primary sm:text-right"
                           >
                             {value}
                           </span>
@@ -175,7 +179,11 @@ export default function GuestbookSection() {
             </span>
           </ParallaxLayer>
 
-          <ParallaxLayer offset={-22} className="md:col-span-6 md:col-start-7">
+          <ParallaxLayer
+            offset={-22}
+            disableOnMobile
+            className="md:col-span-6 md:col-start-7"
+          >
             <ScrollPopCard yOffset={28} initialScale={0.95} amount={0.12}>
               <div className="editorial-card rounded-[12px] p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4 border-b border-border-hairline pb-4">

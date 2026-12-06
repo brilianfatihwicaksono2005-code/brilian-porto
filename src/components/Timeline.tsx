@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
+import { useIsPinnedDesktop } from "@/lib/use-media-query";
 import Reveal from "./Reveal";
 
 type TimelineCategory = "education" | "project";
@@ -194,6 +195,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Timeline() {
   const motionOn = useMotionEnabled();
+  const isPinnedDesktop = useIsPinnedDesktop();
+  const usePinnedTimeline = motionOn && isPinnedDesktop;
   const runwayRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -241,7 +244,7 @@ export default function Timeline() {
   const x = useTransform(scrollYProgress, [0, 1], [0, -maxTranslate]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (!motionOn || filteredEntries.length === 0) return;
+    if (!usePinnedTimeline || filteredEntries.length === 0) return;
     if (latest <= 0 || latest >= 1) return;
     const nextIdx = Math.min(
       filteredEntries.length - 1,
@@ -255,6 +258,7 @@ export default function Timeline() {
 
   function handleFilterChange(nextFilter: FilterTab) {
     setFilter(nextFilter);
+    viewportRef.current?.scrollTo({ left: 0, behavior: "auto" });
     const nextList =
       nextFilter === "all"
         ? timelineEntries
@@ -305,32 +309,36 @@ export default function Timeline() {
           ref={runwayRef}
           className={cn(
             "relative mt-10 md:mt-14",
-            motionOn && "md:h-[250vh]",
+            usePinnedTimeline && "h-[250vh]",
           )}
         >
           <div
             className={cn(
-              motionOn &&
-              "md:sticky md:top-[var(--spacing-header)] md:flex md:h-[calc(100dvh_-_var(--spacing-header))] md:flex-col md:justify-center",
+              usePinnedTimeline &&
+                "sticky top-[var(--spacing-header)] flex h-[calc(100dvh_-_var(--spacing-header))] flex-col justify-center py-4 pb-14 xl:pb-16",
             )}
           >
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3">
                 <p className="meta-label font-semibold text-ink-primary">
                   {String(activeIndex + 1).padStart(2, "0")} /{" "}
                   {String(filteredEntries.length).padStart(2, "0")} Records
                 </p>
-                {motionOn ? (
-                  <span className="meta-label hidden font-semibold text-ochre md:inline">
+                {usePinnedTimeline ? (
+                  <span className="meta-label hidden font-semibold text-ochre lg:inline">
                     · Scroll to pan horizontally
                   </span>
-                ) : null}
+                ) : (
+                  <span className="meta-label font-semibold text-ochre">
+                    · Swipe cards
+                  </span>
+                )}
               </div>
 
               <div
                 role="tablist"
                 aria-label="Filter experience records"
-                className="editorial-card inline-flex flex-wrap items-center gap-1 rounded-[10px] p-1"
+                className="editorial-card inline-flex max-w-full flex-wrap items-center gap-1 rounded-[10px] p-1"
               >
                 {FILTER_TABS.map((tab) => {
                   const selected = filter === tab.id;
@@ -343,7 +351,7 @@ export default function Timeline() {
                       data-no-magnetic
                       onClick={() => handleFilterChange(tab.id)}
                       className={cn(
-                        "relative inline-flex items-center gap-2 rounded-[7px] px-3 py-1.5 text-xs font-medium transition-colors duration-[var(--dur-fast)]",
+                        "relative inline-flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.5 text-[11px] font-medium transition-colors duration-[var(--dur-fast)] sm:gap-2 sm:px-3 sm:text-xs",
                         selected
                           ? "text-ink-inverse"
                           : "text-ink-secondary hover:text-ink-primary",
@@ -375,10 +383,10 @@ export default function Timeline() {
               </div>
             </div>
 
-            {motionOn ? (
+            {usePinnedTimeline ? (
               <div
                 aria-hidden="true"
-                className="mt-4 hidden h-[2px] w-full overflow-hidden rounded-full bg-border-hairline md:block"
+                className="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-border-hairline"
               >
                 <motion.div
                   style={{ scaleX: scrollYProgress }}
@@ -390,13 +398,15 @@ export default function Timeline() {
             <div
               ref={viewportRef}
               className={cn(
-                "mt-5 overflow-x-auto pb-4 md:pb-0",
-                motionOn && "md:overflow-hidden",
+                "mt-5 pb-4",
+                usePinnedTimeline
+                  ? "overflow-hidden pb-0"
+                  : "overflow-x-auto snap-x snap-mandatory",
               )}
             >
               <motion.div
                 ref={trackRef}
-                style={motionOn ? { x } : undefined}
+                style={usePinnedTimeline ? { x } : undefined}
                 className="flex w-max gap-4 will-change-transform"
               >
                 {filteredEntries.map((item, index) => {
@@ -419,7 +429,10 @@ export default function Timeline() {
                         ease: EASE,
                         delay: motionOn ? Math.min((index % 3) * 0.05, 0.1) : 0,
                       }}
-                      className="flex shrink-0 will-change-transform"
+                      className={cn(
+                        "flex shrink-0 will-change-transform",
+                        !usePinnedTimeline && "snap-start",
+                      )}
                     >
                       <article
                         className={cn(
@@ -427,7 +440,7 @@ export default function Timeline() {
                           isSelected
                             ? cn(
                                 "border-ochre shadow-[0_14px_34px_-10px_rgb(23_22_20/0.12)]",
-                                motionOn && "md:-translate-y-1.5",
+                                usePinnedTimeline && "-translate-y-1.5",
                               )
                             : "hover:border-border-strong",
                         )}

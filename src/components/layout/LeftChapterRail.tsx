@@ -23,7 +23,7 @@ export default function LeftChapterRail() {
   return (
     <nav
       aria-label="Vertical chapter navigation"
-      className="pointer-events-none fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
+      className="pointer-events-none fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 xl:block 2xl:left-6"
     >
       <ul className="flex flex-col gap-1">
         {CHAPTERS.map((chapter) => {
@@ -42,7 +42,7 @@ export default function LeftChapterRail() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "block h-[1.5px] w-10 origin-left rounded-full transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-out-expo)]",
+                    "block h-[1.5px] w-7 origin-left rounded-full transition-[transform,background-color] duration-[var(--dur-base)] ease-[var(--ease-out-expo)] 2xl:w-10",
                     isActive
                       ? cn(chapter.colorClass, "scale-x-100")
                       : "scale-x-[0.4] bg-ink-primary/35 group-hover:scale-x-[0.72] group-hover:bg-ink-primary/75",
@@ -53,7 +53,7 @@ export default function LeftChapterRail() {
                   className={cn(
                     "whitespace-nowrap rounded-[5px] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] tabular-nums transition-[opacity,transform] duration-[var(--dur-base)] ease-[var(--ease-out-expo)]",
                     isActive
-                      ? "translate-x-0 border border-border-hairline bg-surface-paper/95 text-ink-primary opacity-100 shadow-xs"
+                      ? "pointer-events-none -translate-x-2 border border-border-hairline bg-surface-paper/95 text-ink-primary opacity-0 shadow-xs group-hover:translate-x-0 group-hover:opacity-100 min-[1540px]:pointer-events-auto min-[1540px]:translate-x-0 min-[1540px]:opacity-100"
                       : "pointer-events-none -translate-x-2 border border-border-hairline bg-surface-paper/90 text-ink-secondary opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
                   )}
                 >

@@ -324,13 +324,13 @@ export default function ProjectDetailModal({
                   aria-hidden="true"
                   className="absolute inset-0 origin-left scale-x-0 bg-vermilion transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-expo)] group-hover/nav:scale-x-100"
                 />
-                <span className="relative flex min-w-0 items-baseline gap-3">
+                <span className="relative flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
                   <span className="meta-label shrink-0 text-ink-inverse-soft transition-colors duration-[var(--dur-fast)] group-hover/nav:text-ink-inverse">
                     Next Project
                   </span>
                   <span
                     translate="no"
-                    className="notranslate truncate text-lg font-semibold tracking-[-0.02em] text-ink-inverse sm:text-xl"
+                    className="notranslate max-w-full truncate text-base font-semibold tracking-[-0.02em] text-ink-inverse sm:text-xl"
                   >
                     {nextProject.title}
                   </span>
