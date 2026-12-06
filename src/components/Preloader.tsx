@@ -68,9 +68,9 @@ export default function Preloader() {
           }}
           className="fixed inset-0 z-[90] flex flex-col justify-between bg-surface-charcoal p-6 text-ink-inverse sm:p-10"
         >
-          <div className="flex items-center justify-between gap-4">
+          <div translate="no" className="notranslate flex items-center justify-between gap-4">
             <span className="meta-label text-ink-inverse">
-              INITIALISING // BRILIAN
+              INITIALISING {"//"} BRILIAN
             </span>
             <span className="meta-label text-vermilion">STUDIO ARCHIVE</span>
           </div>

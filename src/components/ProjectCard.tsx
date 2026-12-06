@@ -159,7 +159,10 @@ export function ProjectCard({
                       aria-hidden="true"
                       className="size-2 rounded-full bg-forest"
                     />
-                    <span className="ml-2 truncate font-mono text-[10px] tracking-[0.08em] text-ink-secondary">
+                    <span
+                      translate="no"
+                      className="notranslate ml-2 truncate font-mono text-[10px] tracking-[0.08em] text-ink-secondary"
+                    >
                       {project.category
                         .toLowerCase()
                         .replace(/[^a-z0-9]+/g, "-")}
@@ -168,7 +171,10 @@ export function ProjectCard({
                   </div>
 
                   {project.semester ? (
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt">
+                    <span
+                      translate="no"
+                      className="notranslate font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-cobalt"
+                    >
                       {project.semester}
                     </span>
                   ) : null}
@@ -216,7 +222,10 @@ export function ProjectCard({
                             {number}
                           </p>
 
-                          <ul className="flex flex-wrap gap-1.5">
+                          <ul
+                            translate="no"
+                            className="notranslate flex flex-wrap gap-1.5"
+                          >
                             {project.stack.slice(0, 3).map((tech) => (
                               <li
                                 key={tech}
@@ -232,7 +241,10 @@ export function ProjectCard({
                   </motion.div>
 
                   {project.videoSrc ? (
-                    <span className="meta-label absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-[6px] bg-vermilion px-2.5 py-1 text-[10px] font-semibold text-ink-inverse shadow-xs">
+                    <span
+                      translate="no"
+                      className="meta-label notranslate absolute left-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-[6px] bg-vermilion px-2.5 py-1 text-[10px] font-semibold text-ink-inverse shadow-xs"
+                    >
                       <Play aria-hidden="true" size={10} strokeWidth={2} />
                       VIDEO DEMO
                     </span>
@@ -256,11 +268,17 @@ export function ProjectCard({
               <span className="meta-label text-ink-muted">{project.year}</span>
             </div>
 
-            <h3 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-ink-primary transition-colors duration-[var(--dur-fast)] group-hover:text-vermilion sm:text-2xl">
+            <h3
+              translate="no"
+              className="notranslate mt-3 text-xl font-semibold leading-snug tracking-[-0.02em] text-ink-primary transition-colors duration-[var(--dur-fast)] group-hover:text-vermilion sm:text-2xl"
+            >
               {project.title}
             </h3>
 
-            <p className="meta-label mt-1.5 font-semibold text-cobalt">
+            <p
+              translate="no"
+              className="meta-label notranslate mt-1.5 font-semibold text-cobalt"
+            >
               {project.role}
             </p>
 
@@ -287,7 +305,7 @@ export function ProjectCard({
               </ul>
             ) : null}
 
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+            <ul translate="no" className="notranslate mt-5 flex flex-wrap gap-1.5">
               {project.stack.map((tech) => (
                 <li
                   key={tech}

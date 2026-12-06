@@ -7,10 +7,30 @@ import { useMotionEnabled } from "@/lib/motion";
 import MagneticCTA from "./MagneticCTA";
 
 const telemetry = [
-  { label: "Institution", value: "UGM · D-IV TRPL", accent: "text-ink-primary" },
-  { label: "Academic GPA", value: "3.70 / 4.00", accent: "text-forest" },
-  { label: "Base", value: "Demak / Yogyakarta, ID", accent: "text-ink-primary" },
-  { label: "Focus", value: "Full-Stack & UI/UX", accent: "text-cobalt" },
+  {
+    label: "Institution",
+    value: "UGM · D-IV TRPL",
+    accent: "text-ink-primary",
+    noTranslate: true,
+  },
+  {
+    label: "Academic GPA",
+    value: "3.70 / 4.00",
+    accent: "text-forest",
+    noTranslate: true,
+  },
+  {
+    label: "Base",
+    value: "Demak / Yogyakarta, ID",
+    accent: "text-ink-primary",
+    noTranslate: true,
+  },
+  {
+    label: "Focus",
+    value: "Full-Stack & UI/UX",
+    accent: "text-cobalt",
+    noTranslate: true,
+  },
 ];
 
 const ROLES = [
@@ -47,7 +67,11 @@ function LiveWibClock() {
     return () => window.clearInterval(timer);
   }, []);
 
-  return <span className="meta-label text-ink-secondary">{time}</span>;
+  return (
+    <span translate="no" className="meta-label notranslate text-ink-secondary">
+      {time}
+    </span>
+  );
 }
 
 export default function Hero() {
@@ -101,17 +125,21 @@ export default function Hero() {
         {/* Giant Full-Width Kinetic Typography */}
         <div className="my-auto py-2">
           <h1 className="sr-only">
-            Brilian Fatih Wicaksono — Full-Stack Developer &amp; UI/UX Designer
+            <span translate="no" className="notranslate">
+              Brilian Fatih Wicaksono
+            </span>{" "}
+            — Full-Stack Developer &amp; UI/UX Designer
           </h1>
 
           <div aria-hidden="true" className="space-y-1 sm:space-y-2">
             <div className="overflow-hidden">
               <motion.p
+                translate="no"
                 initial={motionOn ? { y: "100%", opacity: 0 } : false}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.75, ease: EASE }}
                 style={motionOn ? { x: line1X } : undefined}
-                className="text-[clamp(3.25rem,12.5vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink-primary will-change-transform"
+                className="notranslate text-[clamp(3.25rem,12.5vw,9.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-ink-primary will-change-transform"
               >
                 BRILIAN
               </motion.p>
@@ -119,11 +147,12 @@ export default function Hero() {
 
             <div className="overflow-hidden">
               <motion.p
+                translate="no"
                 initial={motionOn ? { y: "100%", opacity: 0 } : false}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.85, ease: EASE, delay: 0.08 }}
                 style={motionOn ? { x: line2X } : undefined}
-                className="text-[clamp(2.35rem,8.4vw,6.85rem)] font-bold leading-[0.94] tracking-[-0.04em] text-vermilion will-change-transform"
+                className="notranslate text-[clamp(2.35rem,8.4vw,6.85rem)] font-bold leading-[0.94] tracking-[-0.04em] text-vermilion will-change-transform"
               >
                 FATIH WICAKSONO
               </motion.p>
@@ -140,9 +169,19 @@ export default function Hero() {
             className="md:col-span-7"
           >
             <p className="max-w-[54ch] text-base leading-[1.65] text-ink-secondary sm:text-lg">
-              Software Engineering Technology student at Universitas Gadjah Mada
-              building clean, production-grade full-stack web apps, Flutter
-              mobile interfaces, IoT monitoring pipelines, and desktop systems.
+              Software Engineering Technology student at{" "}
+              <span translate="no" className="notranslate">
+                Universitas Gadjah Mada
+              </span>{" "}
+              building clean, production-grade full-stack web apps,{" "}
+              <span translate="no" className="notranslate">
+                Flutter
+              </span>{" "}
+              mobile interfaces,{" "}
+              <span translate="no" className="notranslate">
+                IoT
+              </span>{" "}
+              monitoring pipelines, and desktop systems.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -184,7 +223,10 @@ export default function Hero() {
               <span className="meta-label text-ink-secondary">
                 QUICK PROFILE TELEMETRY
               </span>
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+              <span
+                translate="no"
+                className="notranslate font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-forest"
+              >
                 LIVE
               </span>
             </div>
@@ -196,7 +238,8 @@ export default function Hero() {
                     {item.label}
                   </dt>
                   <dd
-                    className={`mt-1 text-sm font-semibold tracking-[-0.01em] ${item.accent}`}
+                    translate={item.noTranslate ? "no" : undefined}
+                    className={`mt-1 text-sm font-semibold tracking-[-0.01em] ${item.noTranslate ? "notranslate " : ""}${item.accent}`}
                   >
                     {item.value}
                   </dd>
@@ -208,7 +251,10 @@ export default function Hero() {
       </motion.div>
 
       {/* Hero Closing — Infinite Kinetic Marquee Ribbon */}
-      <div className="relative w-full overflow-hidden border-y border-ink-primary bg-surface-charcoal py-3 text-ink-inverse">
+      <div
+        translate="no"
+        className="notranslate relative w-full overflow-hidden border-y border-ink-primary bg-surface-charcoal py-3 text-ink-inverse"
+      >
         <div className="group flex overflow-hidden [--duration:26s] [--gap:2rem] [gap:var(--gap)]">
           {[0, 1, 2].map((dup) => (
             <div

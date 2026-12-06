@@ -7,22 +7,31 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { cn } from "@/lib/cn";
 import { useMotionEnabled } from "@/lib/motion";
 
 type Segment = {
   text: string;
   accentClass?: string;
+  noTranslate?: boolean;
 };
 
 function tokenizeText(
   text: string,
   highlights: Record<string, string>,
+  protectedTerms: string[],
 ): Segment[] {
-  const keys = Object.keys(highlights);
+  const tokenSet = new Set<string>([
+    ...Object.keys(highlights),
+    ...protectedTerms,
+  ]);
+  const keys = Array.from(tokenSet).sort((a, b) => b.length - a.length);
+
   if (keys.length === 0) {
-    return text.split(" ").map((word) => ({ text: word }));
+    return text.split(/\s+/).map((word) => ({ text: word }));
   }
 
+  const protectedSet = new Set(protectedTerms);
   const pattern = new RegExp(
     `(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
     "g",
@@ -33,6 +42,18 @@ function tokenizeText(
   for (const part of parts) {
     if (!part) continue;
     const accentClass = highlights[part];
+    const isProtected = protectedSet.has(part);
+
+    if (isProtected) {
+      // Keep multi-word proper nouns / technical names intact as one untranslatable unit
+      segments.push({
+        text: part.trim(),
+        accentClass,
+        noTranslate: true,
+      });
+      continue;
+    }
+
     const words = part.trim().split(/\s+/);
     for (const w of words) {
       if (w) segments.push({ text: w, accentClass });
@@ -44,20 +65,23 @@ function tokenizeText(
 function Word({
   word,
   accentClass,
+  noTranslate,
   range,
   progress,
 }: {
   word: string;
   accentClass?: string;
+  noTranslate?: boolean;
   range: [number, number];
   progress: MotionValue<number>;
 }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.48, 1]);
 
   return (
     <motion.span
       style={{ opacity }}
-      className={`inline-block ${accentClass ?? ""}`}
+      translate={noTranslate ? "no" : undefined}
+      className={cn(noTranslate && "notranslate", accentClass)}
     >
       {word}
     </motion.span>
@@ -67,10 +91,12 @@ function Word({
 export default function RevealWords({
   text,
   highlights = {},
+  protectedTerms = [],
   className,
 }: {
   text: string;
   highlights?: Record<string, string>;
+  protectedTerms?: string[];
   className?: string;
 }) {
   const containerRef = useRef<HTMLParagraphElement>(null);
@@ -78,12 +104,12 @@ export default function RevealWords({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.86", "end 0.52"],
+    offset: ["start 0.94", "start 0.56"],
   });
 
   const segments = useMemo(
-    () => tokenizeText(text, highlights),
-    [text, highlights],
+    () => tokenizeText(text, highlights, protectedTerms),
+    [text, highlights, protectedTerms],
   );
 
   if (!motionOn) {
@@ -91,7 +117,12 @@ export default function RevealWords({
       <p className={className}>
         {segments.map((seg, index) => (
           <span key={`${index}-${seg.text}`}>
-            <span className={seg.accentClass}>{seg.text}</span>
+            <span
+              translate={seg.noTranslate ? "no" : undefined}
+              className={cn(seg.noTranslate && "notranslate", seg.accentClass)}
+            >
+              {seg.text}
+            </span>
             {index < segments.length - 1 ? " " : ""}
           </span>
         ))}
@@ -110,6 +141,7 @@ export default function RevealWords({
             <Word
               word={seg.text}
               accentClass={seg.accentClass}
+              noTranslate={seg.noTranslate}
               range={[start, end]}
               progress={scrollYProgress}
             />

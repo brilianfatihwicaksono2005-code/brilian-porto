@@ -48,7 +48,7 @@ export default function InteractivePhotoDeck() {
   return (
     <div className="w-full max-w-[26rem]">
       <div className="mb-4 flex items-center justify-between gap-4">
-        <span className="meta-label font-semibold text-forest">
+        <span translate="no" className="meta-label notranslate font-semibold text-forest">
           IMG {displayIndex}/0{CARDS.length}
         </span>
 
@@ -57,7 +57,8 @@ export default function InteractivePhotoDeck() {
           onClick={nextCard}
           aria-label="Show next profile card"
           data-cursor="NEXT"
-          className="editorial-card group inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-forest hover:bg-surface-paper"
+          translate="no"
+          className="editorial-card notranslate group inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-forest hover:bg-surface-paper"
         >
           NEXT
           <ChevronRight
@@ -139,15 +140,24 @@ export default function InteractivePhotoDeck() {
 
                   <div className="flex items-center justify-between gap-2 px-1 pt-3">
                     <div>
-                      <p className="text-sm font-bold tracking-[-0.01em] text-ink-primary">
+                      <p
+                        translate="no"
+                        className="notranslate text-sm font-bold tracking-[-0.01em] text-ink-primary"
+                      >
                         Brilian Fatih Wicaksono
                       </p>
-                      <p className="mt-0.5 flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
+                      <p
+                        translate="no"
+                        className="notranslate mt-0.5 flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted"
+                      >
                         <MapPin aria-hidden="true" size={11} strokeWidth={1.75} />
                         Demak / Yogyakarta, ID
                       </p>
                     </div>
-                    <span className="rounded-[6px] bg-forest px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-inverse">
+                    <span
+                      translate="no"
+                      className="notranslate rounded-[6px] bg-forest px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-inverse"
+                    >
                       01
                     </span>
                   </div>
@@ -164,19 +174,31 @@ export default function InteractivePhotoDeck() {
                   </div>
 
                   <div className="space-y-4">
-                    <p className="text-3xl font-bold leading-[1.08] tracking-[-0.03em]">
+                    <p
+                      translate="no"
+                      className="notranslate text-3xl font-bold leading-[1.08] tracking-[-0.03em]"
+                    >
                       Universitas Gadjah Mada
                     </p>
                     <p className="text-sm leading-relaxed text-ink-inverse/90">
-                      D-IV Software Engineering Technology (TRPL), actively
-                      building scalable web, mobile, and IoT software systems.
+                      <span translate="no" className="notranslate">
+                        D-IV Software Engineering Technology (TRPL)
+                      </span>
+                      , actively building scalable web, mobile, and{" "}
+                      <span translate="no" className="notranslate">
+                        IoT
+                      </span>{" "}
+                      software systems.
                     </p>
                     <div className="grid grid-cols-2 gap-3 border-t border-white/25 pt-4">
                       <div>
                         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-inverse-soft">
                           Current GPA
                         </p>
-                        <p className="mt-1 text-xl font-bold text-[#FDE68A]">
+                        <p
+                          translate="no"
+                          className="notranslate mt-1 text-xl font-bold text-[#FDE68A]"
+                        >
                           3.70 / 4.00
                         </p>
                       </div>
@@ -185,13 +207,19 @@ export default function InteractivePhotoDeck() {
                           Organization
                         </p>
                         <p className="mt-1 text-sm font-semibold">
-                          Imagamade · Head of Talents &amp; Interests
+                          <span translate="no" className="notranslate">
+                            Imagamade
+                          </span>{" "}
+                          · Head of Talents &amp; Interests
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-inverse-soft">
+                  <p
+                    translate="no"
+                    className="notranslate font-mono text-[10px] uppercase tracking-[0.14em] text-ink-inverse-soft"
+                  >
                     2024 — PRESENT · YOGYAKARTA
                   </p>
                 </div>
@@ -210,7 +238,10 @@ export default function InteractivePhotoDeck() {
                     <p className="text-3xl font-bold leading-[1.08] tracking-[-0.03em]">
                       End-to-End Product Engineering
                     </p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul
+                      translate="no"
+                      className="notranslate mt-5 flex flex-wrap gap-2"
+                    >
                       {[
                         "Web Full-Stack",
                         "Mobile Flutter & Android",
@@ -230,7 +261,11 @@ export default function InteractivePhotoDeck() {
                   </div>
 
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-inverse-soft">
-                    SEMESTER 2–5 SHIPPED WORK + CVAT CONTRACT
+                    SEMESTER 2–5 SHIPPED WORK +{" "}
+                    <span translate="no" className="notranslate">
+                      CVAT
+                    </span>{" "}
+                    CONTRACT
                   </p>
                 </div>
               ) : null}

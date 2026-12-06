@@ -108,7 +108,10 @@ export default function GuestbookSection() {
                               <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-vermilion transition-transform duration-[var(--dur-base)] ease-[var(--ease-fluid)] group-hover:scale-x-100" />
                             </span>
                           </span>
-                          <span className="min-w-0 truncate text-right font-mono text-[11px] text-ink-secondary transition-colors duration-[var(--dur-fast)] group-hover:text-ink-primary">
+                          <span
+                            translate="no"
+                            className="notranslate min-w-0 truncate text-right font-mono text-[11px] text-ink-secondary transition-colors duration-[var(--dur-fast)] group-hover:text-ink-primary"
+                          >
                             {value}
                           </span>
                         </span>
@@ -154,7 +157,10 @@ export default function GuestbookSection() {
               })}
             </ul>
 
-            <p className="meta-label mt-6 flex items-center gap-2 text-ink-secondary">
+            <p
+              translate="no"
+              className="meta-label notranslate mt-6 flex items-center gap-2 text-ink-secondary"
+            >
               <span
                 aria-hidden="true"
                 className="size-2 rounded-full bg-forest"

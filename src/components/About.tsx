@@ -39,6 +39,14 @@ export default function About() {
                   "Universitas Gadjah Mada": "text-cobalt font-semibold",
                   "3.70": "text-vermilion font-semibold",
                 }}
+                protectedTerms={[
+                  "Brilian Fatih Wicaksono",
+                  "Software Engineering Technology",
+                  "Universitas Gadjah Mada",
+                  "GPA",
+                  "3.70",
+                  "Demak",
+                ]}
               />
               <RevealWords
                 text="From real-time Next.js IoT dashboards and Flutter mobile apps to ACID-compliant Java Swing desktop systems and UI/UX prototypes, I care about dependable data flows and interfaces that feel effortless."
@@ -47,6 +55,13 @@ export default function About() {
                   "IoT dashboards": "text-cobalt font-semibold",
                   "Flutter mobile": "text-forest font-semibold",
                 }}
+                protectedTerms={[
+                  "Next.js",
+                  "IoT",
+                  "Flutter",
+                  "ACID-compliant Java Swing",
+                  "UI/UX",
+                ]}
               />
             </div>
 

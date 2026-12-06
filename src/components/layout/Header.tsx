@@ -42,7 +42,10 @@ export default function Header() {
             aria-hidden="true"
             className="size-2 shrink-0 rounded-full bg-vermilion"
           />
-          <span className="truncate text-sm font-semibold tracking-[-0.02em] text-ink-primary">
+          <span
+            translate="no"
+            className="notranslate truncate text-sm font-semibold tracking-[-0.02em] text-ink-primary"
+          >
             BRILIAN F.
           </span>
         </a>
@@ -95,7 +98,8 @@ export default function Header() {
             onClick={toggle}
             aria-pressed={motionOn}
             aria-label={`Motion is ${motionOn ? "on" : "off"}. Activate to turn it ${motionOn ? "off" : "on"}.`}
-            className="editorial-card meta-label shrink-0 rounded-[8px] px-2.5 py-2 text-[10px] tracking-[0.1em] text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-border-strong"
+            translate="no"
+            className="editorial-card meta-label notranslate shrink-0 rounded-[8px] px-2.5 py-2 text-[10px] tracking-[0.1em] text-ink-primary transition-colors duration-[var(--dur-fast)] hover:border-border-strong"
           >
             <span className="sm:hidden">[M:{motionOn ? "ON" : "OFF"}]</span>
             <span className="hidden sm:inline">

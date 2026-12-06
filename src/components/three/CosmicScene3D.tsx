@@ -22,58 +22,58 @@ type ChapterWorld = {
 
 const WORLDS: ChapterWorld[] = [
   {
-    // 01 Intro: International Signal Vermilion + Sandstone + Prussian Cobalt
-    groupPos: [1.95, 0.1, 0],
-    camPos: [0, 0, 5.8],
-    primary: "#D63A17",
-    secondary: "#5C2214",
-    accent: "#173F9D",
-    distort: 0.3,
-  },
-  {
-    // 02 About: Botanical Pine + Mineral Sage
-    groupPos: [2.75, 0.25, -1.1],
-    camPos: [-0.35, 0.08, 6.1],
-    primary: "#0E5A44",
-    secondary: "#133027",
-    accent: "#B8650A",
-    distort: 0.24,
-  },
-  {
-    // 03 Stack: Prussian Cobalt Blueprint + Warm Graphite
-    groupPos: [-1.6, -0.1, -0.75],
-    camPos: [0.25, -0.08, 6.4],
-    primary: "#173F9D",
-    secondary: "#18274D",
-    accent: "#D63A17",
+    // 01 Intro: Warm Terracotta Clay + Sandstone + Periwinkle Cobalt
+    groupPos: [2.25, 0.15, -0.8],
+    camPos: [0, 0, 6.1],
+    primary: "#E58B70",
+    secondary: "#C96A50",
+    accent: "#7E98CF",
     distort: 0.28,
   },
   {
-    // 04 Selected Works: Oxblood Burgundy + Matte Charcoal
-    groupPos: [0.55, 0.28, -1.45],
-    camPos: [0, 0.22, 6.85],
-    primary: "#6B2336",
-    secondary: "#261B1E",
-    accent: "#B8650A",
-    distort: 0.32,
+    // 02 About: Positioned calmly on the lower-left deck flank in soft Celadon Sage
+    groupPos: [-2.45, -0.1, -1.65],
+    camPos: [0.3, 0.06, 6.35],
+    primary: "#8EBAA6",
+    secondary: "#6C9984",
+    accent: "#D9B17A",
+    distort: 0.22,
   },
   {
-    // 05 Experience: Burnished Ochre + Raw Sienna
-    groupPos: [-2.15, 0.2, -0.6],
-    camPos: [0.32, 0.05, 6.15],
-    primary: "#B8650A",
-    secondary: "#4D2C0B",
-    accent: "#173F9D",
+    // 03 Stack: Powder Slate Cobalt + Soft Ochre
+    groupPos: [2.3, -0.25, -1.55],
+    camPos: [-0.25, -0.06, 6.55],
+    primary: "#8FA8D8",
+    secondary: "#6C87BD",
+    accent: "#DF9278",
+    distort: 0.25,
+  },
+  {
+    // 04 Selected Works: Dusty Rose Quartz + Terracotta Chalk
+    groupPos: [-0.6, 0.3, -2.0],
+    camPos: [0, 0.18, 6.95],
+    primary: "#C495A0",
+    secondary: "#9E727D",
+    accent: "#CFA57A",
+    distort: 0.28,
+  },
+  {
+    // 05 Experience: Warm Travertine Gold + Sandstone
+    groupPos: [2.2, 0.25, -1.45],
+    camPos: [-0.28, 0.05, 6.35],
+    primary: "#DCB179",
+    secondary: "#BA8E55",
+    accent: "#8FA8D8",
+    distort: 0.24,
+  },
+  {
+    // 06 Contact: Warm Terracotta Clay + Periwinkle Cobalt
+    groupPos: [0.1, 0.1, -1.35],
+    camPos: [0, 0, 5.95],
+    primary: "#E58B70",
+    secondary: "#8FA8D8",
+    accent: "#DCB179",
     distort: 0.26,
-  },
-  {
-    // 06 Contact: Signal Vermilion + Prussian Cobalt
-    groupPos: [0, 0.05, 0],
-    camPos: [0, 0, 5.5],
-    primary: "#D63A17",
-    secondary: "#173F9D",
-    accent: "#B8650A",
-    distort: 0.3,
   },
 ];
 
@@ -153,9 +153,9 @@ function CosmicWorldRig({ motionOn }: { motionOn: boolean }) {
       secondaryB: new THREE.Color(),
       accentA: new THREE.Color(),
       accentB: new THREE.Color(),
-      blendedPrimary: new THREE.Color("#D63A17"),
-      blendedSecondary: new THREE.Color("#5C2214"),
-      blendedAccent: new THREE.Color("#173F9D"),
+      blendedPrimary: new THREE.Color("#E58B70"),
+      blendedSecondary: new THREE.Color("#C96A50"),
+      blendedAccent: new THREE.Color("#7E98CF"),
       targetCamPos: new THREE.Vector3(),
       lookAtTarget: new THREE.Vector3(0, 0, 0),
     }),
@@ -361,69 +361,69 @@ function CosmicWorldRig({ motionOn }: { motionOn: boolean }) {
 
   return (
     <>
-      <ambientLight intensity={1.35} color="#fffbf2" />
+      <ambientLight intensity={1.8} color="#fffcf6" />
       <directionalLight
         position={[4, 6, 5]}
-        intensity={2.1}
-        color="#fff8ec"
+        intensity={1.75}
+        color="#fffaf0"
       />
       <directionalLight
         ref={keyLightRef}
         position={[-5, 3, 4]}
-        intensity={1.6}
-        color="#D63A17"
+        intensity={1.25}
+        color="#E58B70"
       />
       <pointLight
         ref={fillLightRef}
         position={[5, -3, 3]}
-        intensity={18}
+        intensity={14}
         distance={20}
         decay={1.5}
-        color="#173F9D"
+        color="#7E98CF"
       />
       <pointLight
         ref={rimLightRef}
         position={[0, -4, -4]}
-        intensity={14}
+        intensity={10}
         distance={18}
         decay={1.5}
-        color="#5C2214"
+        color="#C96A50"
       />
 
-      <group ref={groupRef} position={[1.95, 0.1, 0]}>
+      <group ref={groupRef} position={[2.25, 0.15, -0.8]}>
         <mesh>
-          <sphereGeometry args={[1.42, 64, 64]} />
+          <sphereGeometry args={[1.38, 64, 64]} />
           <MeshDistortMaterial
             ref={matRef}
-            color="#D63A17"
-            emissive="#5C2214"
-            emissiveIntensity={0.14}
-            roughness={0.34}
-            metalness={0.28}
-            distort={0.3}
-            speed={motionOn ? 1.55 : 0}
+            color="#E58B70"
+            emissive="#C96A50"
+            emissiveIntensity={0.08}
+            roughness={0.46}
+            metalness={0.14}
+            distort={0.28}
+            speed={motionOn ? 1.45 : 0}
           />
         </mesh>
 
         <mesh ref={ringARef} rotation={[Math.PI / 2.6, 0.3, 0]}>
-          <torusGeometry args={[2.12, 0.011, 16, 120]} />
+          <torusGeometry args={[2.08, 0.01, 16, 120]} />
           <meshStandardMaterial
-            color="#2b2926"
-            metalness={0.75}
-            roughness={0.3}
+            color="#5c5750"
+            metalness={0.55}
+            roughness={0.4}
             transparent
-            opacity={0.48}
+            opacity={0.38}
           />
         </mesh>
 
         <mesh ref={ringBRef} rotation={[-Math.PI / 3.1, -0.4, 0.2]}>
-          <torusGeometry args={[2.5, 0.008, 16, 120]} />
+          <torusGeometry args={[2.46, 0.008, 16, 120]} />
           <meshStandardMaterial
-            color="#b8650a"
-            metalness={0.7}
-            roughness={0.32}
+            color="#b87c38"
+            metalness={0.55}
+            roughness={0.38}
             transparent
-            opacity={0.45}
+            opacity={0.36}
           />
         </mesh>
 
@@ -504,7 +504,7 @@ export default function CosmicScene3D() {
       <Canvas
         dpr={[1, 1.5]}
         frameloop={motionOn && tabVisible ? "always" : "demand"}
-        camera={{ position: [0, 0, 5.8], fov: 45 }}
+        camera={{ position: [0, 0, 6.1], fov: 45 }}
         gl={{
           antialias: true,
           powerPreference: "high-performance",

@@ -193,11 +193,15 @@ export default function ProjectDetailModal({
               <div className="mt-6">
                 <h2
                   id="project-modal-title"
-                  className="max-w-[26ch] text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink-primary"
+                  translate="no"
+                  className="notranslate max-w-[26ch] text-balance text-[clamp(1.5rem,2.8vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink-primary"
                 >
                   {project.title}
                 </h2>
-                <p className="meta-label mt-2 font-semibold text-vermilion">
+                <p
+                  translate="no"
+                  className="meta-label notranslate mt-2 font-semibold text-vermilion"
+                >
                   {project.role}
                 </p>
               </div>
@@ -236,7 +240,10 @@ export default function ProjectDetailModal({
                   <p className="meta-label font-semibold text-cobalt">
                     Tech Stack
                   </p>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                  <ul
+                    translate="no"
+                    className="notranslate mt-3 flex flex-wrap gap-1.5"
+                  >
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
@@ -321,7 +328,10 @@ export default function ProjectDetailModal({
                   <span className="meta-label shrink-0 text-ink-inverse-soft transition-colors duration-[var(--dur-fast)] group-hover/nav:text-ink-inverse">
                     Next Project
                   </span>
-                  <span className="truncate text-lg font-semibold tracking-[-0.02em] text-ink-inverse sm:text-xl">
+                  <span
+                    translate="no"
+                    className="notranslate truncate text-lg font-semibold tracking-[-0.02em] text-ink-inverse sm:text-xl"
+                  >
                     {nextProject.title}
                   </span>
                 </span>

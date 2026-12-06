@@ -77,7 +77,10 @@ export default function SiteFooter() {
                     </span>
                   </span>
                   <span className="flex min-w-0 items-center gap-2">
-                    <span className="truncate font-mono text-[11px] text-ink-muted">
+                    <span
+                      translate="no"
+                      className="notranslate truncate font-mono text-[11px] text-ink-muted"
+                    >
                       {value}
                     </span>
                     <ArrowUpRight
@@ -97,7 +100,8 @@ export default function SiteFooter() {
         <div className="mt-14 overflow-hidden border-t border-border-hairline pt-8">
           <p
             aria-hidden="true"
-            className="select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
+            translate="no"
+            className="notranslate select-none text-center text-[clamp(4.25rem,18.5vw,15rem)] font-bold leading-[0.85] tracking-[-0.05em] text-ink-primary"
           >
             BRILIAN
           </p>
@@ -105,9 +109,16 @@ export default function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="meta-label text-ink-muted">
-            © 2026 Brilian Fatih Wicaksono. All rights reserved.
+            © 2026{" "}
+            <span translate="no" className="notranslate">
+              Brilian Fatih Wicaksono
+            </span>
+            . All rights reserved.
           </p>
-          <p className="meta-label flex items-center gap-2 text-ink-secondary">
+          <p
+            translate="no"
+            className="meta-label notranslate flex items-center gap-2 text-ink-secondary"
+          >
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full bg-forest"

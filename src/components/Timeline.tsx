@@ -454,14 +454,18 @@ export default function Timeline() {
 
                       <div className="mt-4">
                         <h3
+                          translate="no"
                           className={cn(
-                            "text-lg font-semibold leading-snug tracking-[-0.01em] transition-colors",
+                            "notranslate text-lg font-semibold leading-snug tracking-[-0.01em] transition-colors",
                             isSelected ? "text-vermilion" : "text-ink-primary",
                           )}
                         >
                           {item.title}
                         </h3>
-                        <p className="mt-1 text-sm font-medium leading-relaxed text-ink-secondary">
+                        <p
+                          translate="no"
+                          className="notranslate mt-1 text-sm font-medium leading-relaxed text-ink-secondary"
+                        >
                           {item.subtitle}
                         </p>
                       </div>

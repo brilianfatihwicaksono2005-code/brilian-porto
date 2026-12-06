@@ -259,7 +259,8 @@ export default function CosmicCursor() {
         />
         <span
           ref={labelRef}
-          className="pointer-events-none absolute font-mono text-[8.5px] font-bold uppercase tracking-[0.16em] text-white opacity-0"
+          translate="no"
+          className="notranslate pointer-events-none absolute font-mono text-[8.5px] font-bold uppercase tracking-[0.16em] text-white opacity-0"
         />
       </div>
     </div>

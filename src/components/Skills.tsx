@@ -162,7 +162,10 @@ export default function Skills() {
                   </div>
                 </div>
 
-                <ul className="mt-4 flex flex-wrap gap-1.5">
+                <ul
+                  translate="no"
+                  className="notranslate mt-4 flex flex-wrap gap-1.5"
+                >
                   {category.items.map((item) => (
                     <li
                       key={item}
@@ -177,7 +180,10 @@ export default function Skills() {
           })}
         </div>
 
-        <div className="editorial-card relative mt-8 overflow-hidden rounded-[10px] py-2.5">
+        <div
+          translate="no"
+          className="editorial-card notranslate relative mt-8 overflow-hidden rounded-[10px] py-2.5"
+        >
           <Marquee pauseOnHover className="[--duration:28s]">
             {PIPELINE_TAGS.map((tag) => (
               <span
