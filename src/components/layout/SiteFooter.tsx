@@ -20,8 +20,8 @@ const elsewhere = [
   },
   {
     label: "Resume",
-    value: "PDF — 120 KB",
-    href: "/resume.pdf",
+    value: "PDF — 627 KB",
+    href: "/Brilian_Fatih_Wicaksono.pdf",
     icon: FileText,
     external: true,
   },

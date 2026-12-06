@@ -320,7 +320,7 @@ export default function Hero() {
                 </MagneticCTA>
 
                 <a
-                  href="/resume.pdf"
+                  href="/Brilian_Fatih_Wicaksono.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   tabIndex={interactiveDetails ? undefined : -1}

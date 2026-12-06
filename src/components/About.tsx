@@ -65,7 +65,7 @@ export default function About() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="/resume.pdf"
+                href="/Brilian_Fatih_Wicaksono.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex h-11 items-center gap-2 rounded-[8px] bg-forest px-5 text-sm font-semibold text-ink-inverse transition-transform duration-[var(--dur-fast)] hover:-translate-y-0.5"
