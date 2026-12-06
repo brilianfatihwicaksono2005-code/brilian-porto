@@ -1,9 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
+import AboutScrollStage from "./AboutScrollStage";
 import InteractivePhotoDeck from "./InteractivePhotoDeck";
-import ParallaxLayer from "./ParallaxLayer";
 import Reveal from "./Reveal";
 import RevealWords from "./RevealWords";
-import ScrollPopCard from "./ScrollPopCard";
 
 const principles = [
   { label: "Clean Architecture", dotClass: "bg-forest" },
@@ -17,25 +16,10 @@ export default function About() {
       id="about"
       className="scroll-mt-24 border-t border-border-hairline"
     >
-      <div className="container-shell section-y">
-        <div className="grid grid-cols-1 items-center gap-y-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] lg:gap-x-[4vw]">
-          <ParallaxLayer
-            offset={34}
-            className="flex justify-center lg:justify-start"
-            innerClassName="w-full flex justify-center lg:justify-start"
-          >
-            <ScrollPopCard
-              yOffset={30}
-              initialScale={0.93}
-              initialRotate={-2}
-              amount={0.16}
-              className="flex w-full justify-center lg:justify-start"
-            >
-              <InteractivePhotoDeck />
-            </ScrollPopCard>
-          </ParallaxLayer>
-
-          <ParallaxLayer offset={-20}>
+      <AboutScrollStage
+        leftDeck={<InteractivePhotoDeck />}
+        rightContent={
+          <div>
             <Reveal>
               <p className="meta-label font-semibold text-forest">
                 CHAPTER .02 // ABOUT ME
@@ -110,9 +94,9 @@ export default function About() {
                 </li>
               ))}
             </ul>
-          </ParallaxLayer>
-        </div>
-      </div>
+          </div>
+        }
+      />
     </section>
   );
 }

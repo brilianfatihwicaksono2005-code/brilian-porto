@@ -46,7 +46,7 @@ export default function InteractivePhotoDeck() {
   const displayIndex = String(active + 1).padStart(2, "0");
 
   return (
-    <div className="w-full max-w-[26rem]">
+    <div className="w-full max-w-[26rem] lg:max-w-[min(26rem,48dvh)]">
       <div className="mb-4 flex items-center justify-between gap-4">
         <span translate="no" className="meta-label notranslate font-semibold text-forest">
           IMG {displayIndex}/0{CARDS.length}
